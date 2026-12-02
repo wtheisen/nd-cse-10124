@@ -13,6 +13,7 @@ on:
         default: manual
   schedule:
     - cron: '17 */6 * * *'  # Low-frequency, off-peak fallback rebuild
+    - cron: '50 16 * * *'   # 11:50 Indianapolis (EST): after the daily 11:10 lecture-image render, so new slides are mirrored
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -42,6 +43,11 @@ jobs:
 
       - name: Build site with 11ty
         run: npm run build
+
+      # Slide images are rendered and published by wtheisen/nd-cse-10124-lectures; serve a
+      # copy at /Lecture_Images/ so notebooks can embed https://10124.williamtheisen.com/Lecture_Images/...
+      - name: Mirror lecture slide images
+        run: python3 scripts/mirror_lecture_images.py docs/Lecture_Images
 
       - name: Verify build output
         run: |
