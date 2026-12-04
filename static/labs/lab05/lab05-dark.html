@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>lab05_fa26</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>stu05</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -8210,7 +8210,7 @@ a.anchor-link {
             <span class="c1">#   Use int(m.group(1)) for the number, so "03" becomes 3.</span>
             <span class="c1">#   SECTIONS[section - 1] is the heading.</span>
             <span class="c1"># LINES: 2</span>
-            <span class="o">...</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
         <span class="k">elif</span> <span class="n">line</span> <span class="ow">and</span> <span class="n">pieces</span><span class="p">:</span>
             <span class="c1"># <span class="todo-keyword">TODO</span> 3: any other non-empty line is part of the last piece's answer.</span>
@@ -8229,7 +8229,11 @@ a.anchor-link {
     <span class="c1">#   and assert p and k have the same "label" and "question"</span>
     <span class="c1">#   3. chunks[p["label"]] = f"{p['section']}, question {p['label'][1:]}. Q: {p['question']} A: {k['answer']}"</span>
     <span class="c1"># LINES: 6</span>
-    <span class="o">...</span>
+    <span class="k">assert</span> <span class="kc">None</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="kc">None</span>
+        <span class="n">chunks</span><span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s2">"label"</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
@@ -8471,10 +8475,12 @@ key:    {'label': 'Q6.3', 'section': 'Retrieval-Augmented Generation (RAG)', 'qu
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">candidates</span><span class="p">(</span><span class="n">query_tokens</span><span class="p">):</span>
     <span class="n">found</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">query_tokens</span><span class="p">:</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span> 4: add every label in this word's postings to found. A word that is in no chunk has no postings:</span>
-        <span class="c1">#   INDEX["postings"].get(w, {}) gives an empty dictionary for it. (found.update(d) adds every key of d.)</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: add every label in this word's postings to found.</span>
+        <span class="c1">#   A word that is in no chunk has no postings:</span>
+        <span class="c1">#   INDEX["postings"].get(w, {}) gives an empty dictionary for it.</span>
+        <span class="c1">#   (found.update(d) adds every key of d.)</span>
         <span class="c1"># LINES: 1</span>
-        <span class="o">...</span>
+        <span class="n">found</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">found</span>
 
 
@@ -8486,10 +8492,12 @@ key:    {'label': 'Q6.3', 'section': 'Retrieval-Augmented Generation (RAG)', 'qu
             <span class="c1"># <span class="todo-keyword">TODO</span> 5: the length part of the plate's denominator: 1 - b + b * |d| / avgdl</span>
             <span class="c1">#   (b is B_LEN, |d| is INDEX["doc_len"][label], avgdl is INDEX["avgdl"])</span>
             <span class="c1"># LINES: 1</span>
-            <span class="n">length</span> <span class="o">=</span> <span class="mf">1.0</span>
-            <span class="c1"># <span class="todo-keyword">TODO</span> 6: add this word's part of the score: idf(w) * f * (K1 + 1) / (f + K1 * length)</span>
+            <span class="n">length</span> <span class="o">=</span> <span class="kc">None</span>
+
+            <span class="c1"># <span class="todo-keyword">TODO</span> 6: add this word's part of the score:</span>
+            <span class="c1">#   idf(w) * f * (K1 + 1) / (f + K1 * length)</span>
             <span class="c1"># LINES: 1</span>
-            <span class="o">...</span>
+            <span class="n">score</span> <span class="o">+=</span> <span class="mi">0</span>
     <span class="k">return</span> <span class="n">score</span>
 
 
@@ -8503,15 +8511,21 @@ key:    {'label': 'Q6.3', 'section': 'Retrieval-Augmented Generation (RAG)', 'qu
     <span class="n">scored</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">INDEX</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]:</span>         <span class="c1"># the chunks' own order, so a tie keeps that order</span>
         <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">found</span><span class="p">:</span>
-            <span class="c1"># <span class="todo-keyword">TODO</span> 7: score this chunk, and append (score, label) to scored only if the score is above 0</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 7: score this chunk,</span>
+            <span class="c1">#   and append (score, label) to scored only if the score is above 0</span>
             <span class="c1"># LINES: 3</span>
-            <span class="o">...</span>
+            <span class="n">score</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">scored</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="n">scored</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="n">score_of</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>      <span class="c1"># highest score first</span>
     <span class="n">best</span> <span class="o">=</span> <span class="n">scored</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span> 8: return {"results": [...]}, one string per (score, label) in best: the label in brackets, a space,</span>
-    <span class="c1">#   then the chunk's text, CHUNKS[label]. Example: "[Q6.3] Retrieval-Augmented Generation (RAG), question 6.3. ..."</span>
+
+    <span class="c1"># <span class="todo-keyword">TODO</span> 8: return {"results": [...]}, one string per (score, label) in best:</span>
+    <span class="c1">#   the label in brackets, a space,</span>
+    <span class="c1">#   then the chunk's text, CHUNKS[label]. Example:</span>
+    <span class="c1">#   "[Q6.3] Retrieval-Augmented Generation (RAG), question 6.3. ..."</span>
     <span class="c1"># LINES: 1</span>
-    <span class="k">return</span> <span class="p">{</span><span class="s2">"results"</span><span class="p">:</span> <span class="p">[]}</span>
+    <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
 </div>
@@ -8636,7 +8650,8 @@ scored 20 of 110 chunks
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 1: if m is None, the reply is not a tool call: return None</span>
     <span class="c1"># LINES: 2</span>
-    <span class="o">...</span>
+    <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">call</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>             <span class="c1"># the text between the tags, as a Python value</span>
@@ -8646,14 +8661,16 @@ scored 20 of 110 chunks
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: return None unless call is a dictionary and call.get("name") is a string</span>
     <span class="c1">#   (isinstance(x, dict) and isinstance(x, str) test the type)</span>
     <span class="c1"># LINES: 2</span>
-    <span class="o">...</span>
+    <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
     <span class="n">arguments</span> <span class="o">=</span> <span class="n">call</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"arguments"</span><span class="p">,</span> <span class="p">{})</span>         <span class="c1"># a missing "arguments" means {}</span>
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 3: return None unless arguments is a dictionary;</span>
     <span class="c1">#   otherwise return {"name": ..., "arguments": arguments}</span>
     <span class="c1"># LINES: 3</span>
-    <span class="o">...</span>
+    <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
     <span class="k">return</span> <span class="kc">None</span>
 
 
@@ -8851,12 +8868,12 @@ scored 20 of 110 chunks
             <span class="c1"># <span class="todo-keyword">TODO</span> 2: add one untrained piece:</span>
             <span class="c1">#   "&lt;|im_start|&gt;user\n&lt;tool_response&gt;\n" + the content + "\n&lt;/tool_response&gt;&lt;|im_end|&gt;\n"</span>
             <span class="c1"># LINES: 1</span>
-            <span class="o">...</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># <span class="todo-keyword">TODO</span> 3: system or user:</span>
             <span class="c1">#   add one untrained piece, f"&lt;|im_start|&gt;{role}\n{content}&lt;|im_end|&gt;\n"</span>
             <span class="c1"># LINES: 1</span>
-            <span class="o">...</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">pieces</span>
 </pre></div>
 </div>
@@ -9075,7 +9092,7 @@ same as encoding the whole string: True
         <span class="c1"># <span class="todo-keyword">TODO</span> 2: run the tool, and append (call, result) to trace</span>
         <span class="c1"># LINES: 2</span>
         <span class="n">result</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="o">...</span>
+        <span class="n">trace</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
         <span class="c1"># <span class="todo-keyword">TODO</span> 3: append two messages: {"role": "assistant", "tool_call": call}, then</span>
         <span class="c1">#   tool_message(result)</span>

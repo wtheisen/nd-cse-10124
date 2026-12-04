@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>lab04_fa26</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>stu04</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -8125,7 +8125,8 @@ a.anchor-link {
     <span class="c1">#   entry.get("input", "") gives "" when there is no "input",</span>
     <span class="c1">#   and "" counts as False in an if.</span>
     <span class="c1"># LINES: 2</span>
-    <span class="o">...</span>
+    <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">user</span> <span class="o">+=</span> <span class="s2">""</span>
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: return the two messages:</span>
     <span class="c1">#   [{"role": "user", "content": user}, {"role": "assistant", "content": entry["output"]}]</span>
@@ -8142,12 +8143,15 @@ a.anchor-link {
             <span class="c1">#   ("&lt;|im_start|&gt;assistant\n", False), (content, True), ("&lt;|im_end|&gt;", True),</span>
             <span class="c1">#   ("\n", False)</span>
             <span class="c1"># LINES: 4</span>
-            <span class="o">...</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># <span class="todo-keyword">TODO</span> 4: append one untrained piece:</span>
             <span class="c1">#   f"&lt;|im_start|&gt;{role}\n" + content + "&lt;|im_end|&gt;\n"</span>
             <span class="c1"># LINES: 1</span>
-            <span class="o">...</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">pieces</span>
 
 
@@ -8287,7 +8291,10 @@ friend&lt;|im_end|&gt;
     <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">keep</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">counted</span><span class="p">):</span>
         <span class="c1"># <span class="todo-keyword">TODO</span> 4: append the target y if keep is True, and PAD if it is False</span>
         <span class="c1"># LINES: 4</span>
-        <span class="o">...</span>
+        <span class="k">if</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">Y_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">Y_ids</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">X_ids</span><span class="p">,</span> <span class="n">Y_ids</span>
 </pre></div>
 </div>
@@ -8662,7 +8669,7 @@ dA matches autograd: True
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sft_backward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">dA</span><span class="p">,</span> <span class="n">n_train_blocks</span><span class="p">,</span> <span class="n">chat_rows</span><span class="p">):</span>
     <span class="c1"># <span class="todo-keyword">TODO</span> 1: the 8 chat-token rows take their gradient first: chat_rows.backward(dA)</span>
     <span class="c1"># LINES: 1</span>
-    <span class="o">...</span>
+    <span class="n">chat_rows</span><span class="o">.</span><span class="n">backward</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: pass the gradient through the frozen LM head: dA = dA @ model.lm_head.W</span>
     <span class="c1"># LINES: 1</span>
@@ -8793,11 +8800,12 @@ chat-token rows gradient shape: (8, 1024)
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: the backward pass through the chat rows and the top N_TRAIN_BLOCKS blocks (Task 04)</span>
     <span class="c1"># LINES: 1</span>
-    <span class="o">...</span>
+    <span class="n">sft_backward</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
     <span class="c1"># <span class="todo-keyword">TODO</span> 3: update the weights (optimizer.step()), then</span>
     <span class="c1">#   copy the chat-token rows into the LM head (chat_rows.write_back())</span>
     <span class="c1"># LINES: 2</span>
+    <span class="o">...</span>
     <span class="o">...</span>
 
     <span class="k">return</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
