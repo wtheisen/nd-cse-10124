@@ -8802,11 +8802,8 @@ chat-token rows gradient shape: (8, 1024)
     <span class="c1"># LINES: 1</span>
     <span class="n">sft_backward</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-    <span class="c1"># <span class="todo-keyword">TODO</span> 3: update the weights (optimizer.step()), then</span>
-    <span class="c1">#   copy the chat-token rows into the LM head (chat_rows.write_back())</span>
-    <span class="c1"># LINES: 2</span>
-    <span class="o">...</span>
-    <span class="o">...</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>              <span class="c1"># given: update the weights</span>
+    <span class="n">chat_rows</span><span class="o">.</span><span class="n">write_back</span><span class="p">()</span>        <span class="c1"># given: copy the 8 updated chat-token rows into the LM head</span>
 
     <span class="k">return</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 </pre></div>
