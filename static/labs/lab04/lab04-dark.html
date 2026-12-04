@@ -7822,8 +7822,19 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p>Run the four cells below, in order. They clone the course data and the <strong>reference</strong> irishQwen code (every exercise from lecture filled in), download and convert <strong>Qwen3-0.6B-Base</strong>, give the chat tokens usable starting vectors, and save the base model's answers to three prompts so you can compare in Task 05. Nothing to modify.</p>
+<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p><img alt="Task 00, setup with nothing to write: clone the data and reference irishQwen, download and convert Qwen3-0.6B-Base, load it, give the chat tokens starting vectors and ask Base three questions. Use a T4 GPU." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_00d_setup.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-00:-Code-(0-pts.)">Task 00: Code (0 pts.)<a class="anchor-link" href="#Task-00:-Code-(0-pts.)">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="00-1, given: clones the course datasets and the reference irishQwen code." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g00_1_clone.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7868,6 +7879,17 @@ a.anchor-link {
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="00-2, given, about 3 minutes: downloads Qwen3-0.6B-Base and converts it to irishQwen's format." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g00_2_convert.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7894,6 +7916,17 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Setup 00-2 complete."</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="00-3, given: loads the tokenizer and the 28-block base model, about 3 GB on the GPU." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g00_3_load.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7928,6 +7961,18 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GPU memory in use: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">memory_allocated</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> GB"</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="00-4, given: chat-token starting vectors, the PAD id, generation helpers, the token printer, a saved copy of the top blocks, and Base's answers to three questions." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g00_4_chat.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<p><img alt="New tokens need starting vectors: Base never trained its 8 chat tokens, so they share one vector and, with a tied LM head, are almost never predicted. im_end starts as a copy of endoftext; the others as the average of the words in their names." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_c00_chattokens.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8037,6 +8082,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Read the base model's answers above: it starts answering and then <strong>does not stop</strong>, writing another turn or another question. It has never been taught where its turn ends.</p>
+<p><img alt="Why Base doesn't stop: its answers are right and then it keeps writing new questions and turns. After SFT it answers and writes im_end. SFT teaches the format, not the facts." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_c00_base.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8059,14 +8105,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-01-1:-Description-(0-pts.)">Task 01-1: Description (0 pts.)<a class="anchor-link" href="#Task-01-1:-Description-(0-pts.)">¶</a></h3><h4 id="alpaca_to_messages-and-chat_template_pieces"><code>alpaca_to_messages</code> and <code>chat_template_pieces</code><a class="anchor-link" href="#alpaca_to_messages-and-chat_template_pieces">¶</a></h4><ol>
-<li><code>alpaca_to_messages(entry)</code>: the user content is <code>entry["instruction"]</code>, plus <code>"\n\n" + entry["input"]</code> only when the input is non-empty. Return <code>[{"role": "user", ...}, {"role": "assistant", "content": entry["output"]}]</code>.</li>
-<li><code>chat_template_pieces(messages)</code>: build a list of <code>(text, trained)</code> tuples following the table in the plate.<ul>
-<li>an <strong>assistant</strong> message gives four pieces: <code>"&lt;|im_start|&gt;assistant\n"</code>, the content, <code>"&lt;|im_end|&gt;"</code>, <code>"\n"</code></li>
-<li><strong>any other role</strong> gives one untrained piece: <code>f"&lt;|im_start|&gt;{role}\n" + content + "&lt;|im_end|&gt;\n"</code></li>
-</ul>
-</li>
-</ol>
+<h3 id="Task-01-1:-Description-(0-pts.)">Task 01-1: Description (0 pts.)<a class="anchor-link" href="#Task-01-1:-Description-(0-pts.)">¶</a></h3><p><img alt="What you write in Task 01. alpaca_to_messages: blank 1 adds a blank line and the input when there is one, blank 2 returns the user and assistant messages. chat_template_pieces: blank 3 appends the four assistant pieces, blank 4 one untrained piece for any other role." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_01d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-01-1:-Code-(1.5-pts.)">Task 01-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-01-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8080,17 +8119,30 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">alpaca_to_messages</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span>: build the user content, then return the two-message list</span>
-    <span class="c1"># LINES: 7</span>
-    <span class="k">pass</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"instruction"</span><span class="p">]</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: if the entry has a non-empty "input", add "\n\n" and then the input to user.</span>
+    <span class="c1">#   entry.get("input", "") gives "" when there is no "input", and "" counts as False in an if.</span>
+    <span class="c1"># LINES: 2</span>
+    <span class="o">...</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 2: return the two messages:</span>
+    <span class="c1">#   [{"role": "user", "content": user}, {"role": "assistant", "content": entry["output"]}]</span>
+    <span class="c1"># LINES: 4</span>
+    <span class="k">return</span> <span class="p">[]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">chat_template_pieces</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
-    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>      <span class="c1"># a list of (text, trained) pairs, in order</span>
     <span class="k">for</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">messages</span><span class="p">:</span>
         <span class="n">role</span><span class="p">,</span> <span class="n">content</span> <span class="o">=</span> <span class="n">message</span><span class="p">[</span><span class="s2">"role"</span><span class="p">],</span> <span class="n">message</span><span class="p">[</span><span class="s2">"content"</span><span class="p">]</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: append (text, trained) tuples following the table in the plate</span>
-        <span class="c1"># LINES: 7</span>
+        <span class="k">if</span> <span class="n">role</span> <span class="o">==</span> <span class="s2">"assistant"</span><span class="p">:</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 3: append four pieces, in this order (the plate's table):</span>
+            <span class="c1">#   ("&lt;|im_start|&gt;assistant\n", False), (content, True), ("&lt;|im_end|&gt;", True), ("\n", False)</span>
+            <span class="c1"># LINES: 4</span>
+            <span class="o">...</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 4: append one untrained piece: f"&lt;|im_start|&gt;{role}\n" + content + "&lt;|im_end|&gt;\n"</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="o">...</span>
     <span class="k">return</span> <span class="n">pieces</span>
 
 
@@ -8098,6 +8150,17 @@ a.anchor-link {
     <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">text</span> <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">chat_template_pieces</span><span class="p">(</span><span class="n">messages</span><span class="p">))</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check cell: your Task 01 functions on one example, the spelling of freind; five pieces, only the answer and im_end trained." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g01_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8178,10 +8241,7 @@ friend&lt;|im_end|&gt;
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-02-1:-Description-(0-pts.)">Task 02-1: Description (0 pts.)<a class="anchor-link" href="#Task-02-1:-Description-(0-pts.)">¶</a></h3><h4 id="tokenize_conversation-and-build_example"><code>tokenize_conversation</code> and <code>build_example</code><a class="anchor-link" href="#tokenize_conversation-and-build_example">¶</a></h4><ol>
-<li><code>tokenize_conversation(messages)</code>: loop over <code>chat_template_pieces(messages)</code>. Encode each piece with <code>tok.encode(text)</code>, add its ids to <code>ids</code>, and add <code>[is_trained] * len(piece_ids)</code> to <code>trained</code>. Return <code>(ids, trained)</code>. Encoding piece by piece gives exactly the same ids as encoding the whole string; the check cell confirms it.</li>
-<li><code>build_example(messages)</code>: <code>X_ids = ids[:-1]</code>. The targets are <code>ids[1:]</code> and the flags shift with them, <code>counted = trained[1:]</code>. <code>Y_ids</code> keeps a target if it is counted and puts <code>PAD</code> in its place otherwise. Return <code>(X_ids, Y_ids)</code>.</li>
-</ol>
+<h3 id="Task-02-1:-Description-(0-pts.)">Task 02-1: Description (0 pts.)<a class="anchor-link" href="#Task-02-1:-Description-(0-pts.)">¶</a></h3><p><img alt="What you write in Task 02. tokenize_conversation: blank 1 encodes the piece, blank 2 adds its ids and one trained flag per id. build_example: blank 3 the inputs, every id but the last; blank 4 each target, or PAD if it doesn't count." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_02d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-02-1:-Code-(1.5-pts.)">Task 02-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-02-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8197,19 +8257,41 @@ friend&lt;|im_end|&gt;
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">tokenize_conversation</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
     <span class="n">ids</span><span class="p">,</span> <span class="n">trained</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">is_trained</span> <span class="ow">in</span> <span class="n">chat_template_pieces</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: encode this piece, then extend ids and trained (one flag per token)</span>
-        <span class="c1"># LINES: 3</span>
-        <span class="k">pass</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: turn this piece's text into token ids with tok.encode</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">piece_ids</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: add piece_ids to the end of ids, and one is_trained flag per id to trained:</span>
+        <span class="c1">#   [is_trained] * len(piece_ids) is a list of that flag, repeated once per id</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="o">...</span>
     <span class="k">return</span> <span class="n">ids</span><span class="p">,</span> <span class="n">trained</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">build_example</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span>: tokenize, shift by one, and replace every target that is not counted with PAD</span>
-    <span class="c1"># LINES: 4</span>
-    <span class="n">X_ids</span><span class="p">,</span> <span class="n">Y_ids</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="n">ids</span><span class="p">,</span> <span class="n">trained</span> <span class="o">=</span> <span class="n">tokenize_conversation</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: the inputs are every id except the last one (a slice)</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="n">X_ids</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">counted</span> <span class="o">=</span> <span class="n">trained</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>        <span class="c1"># the target at position t is ids[t + 1], so its flag is trained[t + 1]</span>
+    <span class="n">Y_ids</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">keep</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">counted</span><span class="p">):</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: append the target y if keep is True, and PAD if it is False</span>
+        <span class="c1"># LINES: 4</span>
+        <span class="o">...</span>
     <span class="k">return</span> <span class="n">X_ids</span><span class="p">,</span> <span class="n">Y_ids</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check cell: tokenizes What is 2+2? and shows each token's flag and the last five shifted positions; 18 tokens, 2 of 17 targets counted." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g02_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8267,7 +8349,8 @@ targets counted: 2 / 17
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Run the cell below (given) once Task 02-1 works. It builds the whole Alpaca dataset, holds out 10% for validation, and groups examples of similar length into right-padded batches.</p>
+<p><img alt="Batches of similar length: sort by length and fill each batch up to 1,024 tokens so little is padding. One-hot targets for the first 34 by 30 batch already take about 620 MB. Padded targets are PAD, so the loss skips them." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_c02_batches.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<p><img alt="Given: builds 990 training and 110 validation examples with your functions, and the batching helpers make_batches and collate." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g02_dataset.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8279,7 +8362,7 @@ targets counted: 2 / 17
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># Build the dataset (given). Run after Task 02-2 works.</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># Build the dataset (given). Run after Task 02-1 works.</span>
 <span class="n">alpaca</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DATA_DIR</span><span class="si">}</span><span class="s2">/alpaca_instruction_data.json"</span><span class="p">))</span>
 <span class="n">conversations</span> <span class="o">=</span> <span class="p">[</span><span class="n">alpaca_to_messages</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">alpaca</span><span class="p">]</span>
 
@@ -8359,7 +8442,8 @@ targets counted: 2 / 17
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="Task-03:-The-Masked-Loss-and-Its-Gradient-(2-pts.)">Task 03: The Masked Loss and Its Gradient (2 pts.)<a class="anchor-link" href="#Task-03:-The-Masked-Loss-and-Its-Gradient-(2-pts.)">¶</a></h2><p><img alt="The masked loss and its gradient. L = (1/N) times the sum over b, t of m_bt times minus log y-hat at the target, with N = sum of m and m = 1 if the target is not PAD. For softmax followed by cross-entropy the gradient at the logits is Y-hat minus Y; masking and averaging scale it: dA_bt = (m_bt / N)(Y-hat_bt minus Y_bt), shape (B, T, V); the mask is (B, T), so unsqueeze(-1) to (B, T, 1). Worked example: vocabulary of 4, 4 positions, the last 2 counted. Positions 0 and 1 have PAD targets and all-zero gradient rows. Position 2: target 1, -log 0.6 = 0.511, row [+0.05, -0.20, +0.10, +0.05]. Position 3: target 3, -log 0.8 = 0.223, row [+0.02, +0.03, +0.05, -0.10]. L = 0.367. The mask hides nothing from the model: it only decides which predictions are graded." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_03-1_masked_grad.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<h2 id="Task-03:-The-Masked-Loss-and-Its-Gradient-(2-pts.)">Task 03: The Masked Loss and Its Gradient (2 pts.)<a class="anchor-link" href="#Task-03:-The-Masked-Loss-and-Its-Gradient-(2-pts.)">¶</a></h2><p><img alt="Cross-entropy refresher: the loss is minus log of the probability given to the right token: 0.105 at p = 0.9, 0.693 at 0.5, 2.303 at 0.1, 11.93 for uniform guessing. Base scores 1.235 on held-out answers, 0.880 after SFT. The gradient at the logits is Y-hat minus Y." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_c03_xent.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<p><img alt="The masked loss and its gradient. L = (1/N) times the sum over b, t of m_bt times minus log y-hat at the target, with N = sum of m and m = 1 if the target is not PAD. For softmax followed by cross-entropy the gradient at the logits is Y-hat minus Y; masking and averaging scale it: dA_bt = (m_bt / N)(Y-hat_bt minus Y_bt), shape (B, T, V); the mask is (B, T), so unsqueeze(-1) to (B, T, 1). Worked example: vocabulary of 4, 4 positions, the last 2 counted. Positions 0 and 1 have PAD targets and all-zero gradient rows. Position 2: target 1, -log 0.6 = 0.511, row [+0.05, -0.20, +0.10, +0.05]. Position 3: target 3, -log 0.8 = 0.223, row [+0.02, +0.03, +0.05, -0.10]. L = 0.367. The mask hides nothing from the model: it only decides which predictions are graded." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_03-1_masked_grad.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8370,12 +8454,7 @@ targets counted: 2 / 17
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-03-1:-Description-(0-pts.)">Task 03-1: Description (0 pts.)<a class="anchor-link" href="#Task-03-1:-Description-(0-pts.)">¶</a></h3><h4 id="masked_loss_and_grad"><code>masked_loss_and_grad</code><a class="anchor-link" href="#masked_loss_and_grad">¶</a></h4><p>Write <code>masked_loss_and_grad(Y_hat, Y)</code>, where <code>Y_hat</code> holds probabilities and <code>Y</code> one-hot targets, both <code>(B, T, V)</code>. Return <code>(loss, dA)</code>:</p>
-<ol>
-<li><code>mask = (Y.argmax(dim=-1) != PAD).float()</code>, shape <code>(B, T)</code>, and <code>N = mask.sum().clamp_min(1.0)</code>.</li>
-<li><code>loss</code>: the per-token cross-entropy <code>-(Y * torch.log(Y_hat.clamp_min(1e-12))).sum(dim=-1)</code>, multiplied by <code>mask</code>, summed, divided by <code>N</code>.</li>
-<li><code>dA</code>: <code>(Y_hat - Y)</code> times <code>mask.unsqueeze(-1)</code>, divided by <code>N</code>.</li>
-</ol>
+<h3 id="Task-03-1:-Description-(0-pts.)">Task 03-1: Description (0 pts.)<a class="anchor-link" href="#Task-03-1:-Description-(0-pts.)">¶</a></h3><p><img alt="What you write in Task 03. masked_loss_and_grad: blank 1 every position's cross-entropy, blank 2 the average over counted targets, blank 3 the gradient (Y_hat minus Y) times the mask, divided by N." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_03d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-03-1:-Code-(1.5-pts.)">Task 03-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-03-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8389,12 +8468,32 @@ targets counted: 2 / 17
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">masked_loss_and_grad</span><span class="p">(</span><span class="n">Y_hat</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span>: the mask and N, the masked loss, and the masked gradient</span>
-    <span class="c1"># LINES: 5</span>
-    <span class="n">loss</span><span class="p">,</span> <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">Y</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">!=</span> <span class="n">PAD</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>     <span class="c1"># (B, T): 1 where the target counts, 0 where it is PAD</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                 <span class="c1"># how many targets count (at least 1, so we never divide by 0)</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: every position's cross-entropy, shape (B, T):</span>
+    <span class="c1">#   -(Y * torch.log(Y_hat.clamp_min(1e-12))).sum(dim=-1)</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="n">token_loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 2: the loss: token_loss times mask, summed over everything, divided by N</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">token_loss</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: the gradient at the logits: (Y_hat - Y), times mask.unsqueeze(-1), divided by N</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="n">dA</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">Y_hat</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">loss</span><span class="p">,</span> <span class="n">dA</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check cell: compares your loss with irishQwen's cross_entropy and your gradient with autograd; the loss on the first batch is about 1.18." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g03_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8475,8 +8574,19 @@ dA matches autograd: True
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Task-04-1:-Description-(0-pts.)">Task 04-1: Description (0 pts.)<a class="anchor-link" href="#Task-04-1:-Description-(0-pts.)">¶</a></h3><p><img alt="SFT backward: stop after block 24. dA (B, T, V) from Task 03 goes to chat_rows.backward(dA) for the 8 chat-token rows, then dA @ model.lm_head.W gives the gradient into the head (B, T, C) without computing the head's 155 M-entry dW, then model.final_ln.backward(dA) passes it through the frozen final RMSNorm, then block.backward(dA) for blocks 27, 26, 25, 24, top first, each setting dW on its layers and returning the gradient for the block below. Then stop. Check: your block 27 gradients must match irishQwen's full model.backward, and no block below 24 may have a gradient." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_04-1_backward.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="sft_backward"><code>sft_backward</code><a class="anchor-link" href="#sft_backward">¶</a></h4><p>Write <code>sft_backward(model, dA, n_train_blocks, chat_rows)</code> following the plate: <code>chat_rows.backward(dA)</code>, then <code>dA = dA @ model.lm_head.W</code>, then <code>dA = model.final_ln.backward(dA)</code>, then loop over <code>reversed(model.transformer_blocks[-n_train_blocks:])</code> with <code>dA = block.backward(dA)</code>. Nothing is returned: the gradients are stored on the layers. <code>ChatTokenRows</code> (given, next cell) is the small trainable layer holding the 8 chat-token rows.</p>
+<p><img alt="What you write in Task 04. sft_backward: blank 1 the chat-token rows' gradient, blank 2 through the frozen LM head, blank 3 through the final RMSNorm, blank 4 backward through each of the top blocks, top first." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_04d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-04-1:-Code-(1.5-pts.)">Task 04-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-04-1:-Code-(1.5-pts.)">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Given: ChatTokenRows, the 8 chat-token rows of the 151,936 by 1,024 LM head as a small trainable layer, and clear_grads." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g04_chatrows.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8515,6 +8625,17 @@ dA matches autograd: True
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Your code:</strong> fill in blanks 1–4 (numbered in the plate at the top of this task).</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8524,11 +8645,32 @@ dA matches autograd: True
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sft_backward</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">dA</span><span class="p">,</span> <span class="n">n_train_blocks</span><span class="p">,</span> <span class="n">chat_rows</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span>: chat rows, into the head, final RMSNorm, then the top n_train_blocks blocks (top first)</span>
-    <span class="c1"># LINES: 5</span>
-    <span class="k">pass</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: the 8 chat-token rows take their gradient first: chat_rows.backward(dA)</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="o">...</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 2: pass the gradient through the frozen LM head: dA = dA @ model.lm_head.W</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="o">...</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: pass it through the frozen final RMSNorm: dA = model.final_ln.backward(dA)</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="o">...</span>
+    <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">transformer_blocks</span><span class="p">[</span><span class="o">-</span><span class="n">n_train_blocks</span><span class="p">:]):</span>     <span class="c1"># blocks 27, 26, 25, 24: top first</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: backward through this block; it returns the gradient for the block below it</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="o">...</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check cell: your backward against irishQwen's full backward on 2 examples; gradients only in blocks 24 to 27, none in the embedding, chat rows gradient 8 by 1024." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g04_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8609,15 +8751,8 @@ chat-token rows gradient shape: (8, 1024)
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <h2 id="Task-05:-Fine-Tune-and-Compare-(2-pts.)">Task 05: Fine-Tune and Compare (2 pts.)<a class="anchor-link" href="#Task-05:-Fine-Tune-and-Compare-(2-pts.)">¶</a></h2><p><img alt="What one pass of SFT changes, from the solution notebook on a T4: 990 Alpaca examples in 34 batches. Validation loss on answers only: 1.235 before, 0.880 after. Stops on its own on 20 held-out prompts: 0% before, 100% after. Training time 0.4 minutes. Base answers 'What is the capital of France?' with 'The capital of France is Paris.' and then keeps writing new turns about Germany, Italy and Spain; after SFT it writes 'The capital of France is Paris.' and then &lt;|im_end|&gt;. Base already knew the answer; the biggest change is the format." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_05-1_results.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h3 id="Task-05-1:-Description-(0-pts.)">Task 05-1: Description (0 pts.)<a class="anchor-link" href="#Task-05-1:-Description-(0-pts.)">¶</a></h3><h4 id="sft_step"><code>sft_step</code><a class="anchor-link" href="#sft_step">¶</a></h4><p>One SFT step is pre-training's step with your two functions in it. Write <code>sft_step(X, Y, optimizer, chat_rows)</code>:</p>
-<ol>
-<li><code>Y_hat = model.forward(X)</code></li>
-<li><code>loss, dA = masked_loss_and_grad(Y_hat, Y)</code></li>
-<li><code>sft_backward(model, dA, N_TRAIN_BLOCKS, chat_rows)</code></li>
-<li><code>optimizer.step()</code>, then <code>chat_rows.write_back()</code> to copy the updated rows into the real LM head</li>
-<li>Return <code>loss.item()</code></li>
-</ol>
-<p>The first cell after it runs your step <strong>three times on the same batch</strong>: the loss must go down. The second (given) restores the base weights, trains for one pass over the training set (under a minute), and compares base and fine-tuned.</p>
+<h3 id="Task-05-1:-Description-(0-pts.)">Task 05-1: Description (0 pts.)<a class="anchor-link" href="#Task-05-1:-Description-(0-pts.)">¶</a></h3><p><img alt="The training step, again: forward, loss, backward, step, as in pre-training, but the loss grades only the assistant's tokens and only the top 4 blocks and 8 chat rows train, with learning rate 3e-5." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_c05_step.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<p><img alt="What you write in Task 05. sft_step: blank 1 forward and the masked loss, blank 2 the backward pass, blank 3 the optimizer step and writing the chat rows back. Then two cells memorize one batch and fine-tune for one pass." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_05d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-05-1:-Code-(1.5-pts.)">Task 05-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-05-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8631,11 +8766,29 @@ chat-token rows gradient shape: (8, 1024)
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sft_step</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">chat_rows</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span>: forward, masked loss and gradient, SFT backward, optimizer step, write the chat rows back</span>
-    <span class="c1"># LINES: 6</span>
-    <span class="k">pass</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: the forward pass (Y_hat = model.forward(X)), then the masked loss and its gradient (Task 03)</span>
+    <span class="c1"># LINES: 2</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 2: the backward pass through the chat rows and the top N_TRAIN_BLOCKS blocks (Task 04)</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="o">...</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: update the weights (optimizer.step()), then copy the chat-token rows into the LM head (chat_rows.write_back())</span>
+    <span class="c1"># LINES: 2</span>
+    <span class="o">...</span>
+    <span class="k">return</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check cell: your step three times on one batch; the loss must fall, 1.184, 0.872, 0.651 in the solution run." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g05_memorize.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8654,6 +8807,17 @@ chat-token rows gradient shape: (8, 1024)
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"step </span><span class="si">{</span><span class="n">step</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: loss </span><span class="si">{</span><span class="n">sft_step</span><span class="p">(</span><span class="n">X_batch</span><span class="p">,</span><span class="w"> </span><span class="n">Y_batch</span><span class="p">,</span><span class="w"> </span><span class="n">optimizer</span><span class="p">,</span><span class="w"> </span><span class="n">chat_rows</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Run cell, about 1 minute: restores Base, trains one pass over 990 examples; validation loss 1.235 to 0.880, stopping on its own 0% to 100%." src="https://10124.williamtheisen.com/static/labs/lab04/plates/plate_g05_train.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
