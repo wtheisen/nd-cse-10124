@@ -7817,7 +7817,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ff7a1af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c424aadd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7878,7 +7878,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8294fc8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=abaef516">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7933,7 +7933,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ec44fbe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=134a2e54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8013,7 +8013,7 @@ Mean of each output token (NOT forced to 0): &lt;some value that is clearly not 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a0de848">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba9fa518">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8072,7 +8072,7 @@ Mean of each output token (NOT forced to 0): &lt;some value that is clearly not 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a286bd1a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86a2339f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8150,13 +8150,14 @@ Weight matrices: torch.Size([192, 64]) torch.Size([192, 64]) torch.Size([64, 192
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40fe048c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a0833e01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Task-03-1:-Description-(0-pts.)">Task 03-1: Description (0 pts.)<a class="anchor-link" href="#Task-03-1:-Description-(0-pts.)">¶</a></h3><p><img alt="RoPE by hand with Dh = 4 at position p = 1: x = [1, 2, 3, 4], rotate_half(x) = [-3, -4, 1, 2], cos = [0.540, 1.000, 0.540, 1.000], sin = [0.841, 0.010, 0.841, 0.010], RoPE(x) = [-1.984, 1.960, 2.462, 4.020]. Pair 0 turns by 1 radian and keeps its length. Applied to Q and K only, never V." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03-1a_rope_by_hand.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="start_pos picks the rows of the cos/sin tables (&lt;128, 16&gt;): cos = self.cos[start_pos:start_pos + T]. Whole prompt: rows 0 to 7; one new token with a KV cache: row 8; the Task 03-1 check: rows 57 to 64. The &lt;8, 16&gt; table broadcasts over X &lt;2, 4, 8, 16&gt;. Mistakes: ignoring start_pos, indexing one row, chunking dim=1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03-1b_rope_start_pos.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
 <img alt="Task 03, what you write: rotate_half, 1: return torch.cat([-x2, x1], dim=-1). forward, 2: cos = self.cos[start_pos:start_pos + T] and the same for sin; 3: return X * cos + self.rotate_half(X) * sin." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-03-1:-Code-(1-pt.)">Task 03-1: Code (1 pt.)<a class="anchor-link" href="#Task-03-1:-Code-(1-pt.)">¶</a></h3>
 </div>
@@ -8210,7 +8211,7 @@ Weight matrices: torch.Size([192, 64]) torch.Size([192, 64]) torch.Size([64, 192
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1317ac07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f61bb4a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8272,7 +8273,7 @@ Position 0 is not rotated: True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=478a6045">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1412c44b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8332,13 +8333,14 @@ Position 0 is not rotated: True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af960102">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae8481bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-04-1:-Description-(0-pts.)">Task 04-1: Description (0 pts.)<a class="anchor-link" href="#Task-04-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Worked example, one head, T = 3: scores [[2,1,0],[1,3,1],[0,2,2]] divided by sqrt(4), positions above the diagonal set to -inf, softmax over each row gives [[1,0,0],[0.269,0.731,0],[0.155,0.422,0.422]]. Mask with -inf, not 0; softmax over dim=-1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1b_causal_mask.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<h3 id="Task-04-1:-Description-(0-pts.)">Task 04-1: Description (0 pts.)<a class="anchor-link" href="#Task-04-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Grouped-query attention: 4 query heads share 2 K/V heads, G = 2 per group. Before Q @ K^T each K/V head is copied G times with repeat_interleave(2, dim=1) giving [0, 0, 1, 1]; repeat gives [0, 1, 0, 1], the same shape but the wrong pairing. Q &lt;2, 4, 8, 16&gt;, K and V &lt;2, 2, 8, 16&gt; then &lt;2, 4, 8, 16&gt;, attn &lt;2, 4, 8, 8&gt;. QK-Norm before RoPE, V gets neither." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1a_gqa.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Worked example, one head, T = 3: scores [[2,1,0],[1,3,1],[0,2,2]] divided by sqrt(4), positions above the diagonal set to -inf, softmax over each row gives [[1,0,0],[0.269,0.731,0],[0.155,0.422,0.422]]. Mask with -inf, not 0; softmax over dim=-1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1b_causal_mask.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
 <img alt="Task 04, what you write: steps 3 to 6 of GQA. 1: QK-Norm on Q and K; 2: RoPE on Q and K with start_pos; 3: repeat_interleave(self.G, dim=1) on K and V; 4: scores = Q @ K^T / sqrt(Dh); 5: masked_fill with -inf, then softmax into self.attn. Order: QK-Norm, then RoPE, then repeat." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-04-1:-Code-(1.5-pts.)">Task 04-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-04-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
@@ -8423,7 +8425,7 @@ Position 0 is not rotated: True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7fcc6fd0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=427851ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8535,7 +8537,7 @@ K/V weight rows vs. Q weight rows: 32 vs 64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8227232">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88475288">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8585,7 +8587,7 @@ K/V weight rows vs. Q weight rows: 32 vs 64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bc3a4b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20a5812e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8651,7 +8653,7 @@ Parameters in one block: 49312
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7ae54f6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=867587ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
