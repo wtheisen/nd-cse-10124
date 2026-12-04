@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>lab03_fa26_irishqwen</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>stu3_final</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7793,8 +7793,9 @@ a.anchor-link {
     white-space: normal;
   }
 </style>
-<!-- End of mermaid configuration --></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
+<!-- End of mermaid configuration --><link rel="stylesheet" href="../../css/bluegold.css?v=614c9b14234d" data-theme="light">
+</head>
+<body data-theme="bluegold" class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c530889">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7816,13 +7817,13 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=577680ef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ff7a1af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><h4 id="Downloading-the-Course-Code">Downloading the Course Code<a class="anchor-link" href="#Downloading-the-Course-Code">¶</a></h4><p>Run the cell below. It downloads the official <code>irishQwen</code> repository, which we use only for its Shakespeare tokenizer in Task 05. Everything else in this lab you write yourself.</p>
+<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p><img alt="Task 00, nothing to write: run one cell. It clones irishQwen for its Shakespeare tokenizer, imports math, torch and F, and seeds the random numbers. Look for Repo found: True. No GPU needed." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_00d_setup.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-00:-Code-(0-pts.)">Task 00: Code (0 pts.)<a class="anchor-link" href="#Task-00:-Code-(0-pts.)">¶</a></h3>
 </div>
 </div>
@@ -7877,19 +7878,15 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6b91961">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8294fc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-01-1:-Description-(0-pts.)">Task 01-1: Description (0 pts.)<a class="anchor-link" href="#Task-01-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Worked example: x = [3, -1, 1, 1], gamma all ones. RMS = sqrt(3) = 1.732, x_hat = [1.73, -0.58, 0.58, 0.58], RMS 1 but mean 0.58. LayerNorm gives [1.41, -1.41, 0, 0], mean exactly 0. Common mistakes: no dim in mean, missing keepdim=True, eps after the square root." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_01-1b_rmsnorm_example.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="RMSNorm-Class"><code>RMSNorm</code> Class<a class="anchor-link" href="#RMSNorm-Class">¶</a></h4><p>Complete <code>forward</code>:</p>
-<ol>
-<li>Compute <code>rms</code> over the last dimension: square <code>X</code>, take the mean with <code>dim=-1, keepdim=True</code>, add <code>self.eps</code>, take the square root. Its shape is <code>(..., 1)</code>.</li>
-<li>Divide <code>X</code> by <code>rms</code> to get <code>X_hat</code>.</li>
-<li>Return <code>self.gamma * X_hat</code>.</li>
-</ol>
+<h3 id="Task-01-1:-Description-(0-pts.)">Task 01-1: Description (0 pts.)<a class="anchor-link" href="#Task-01-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Worked example: x = [3, -1, 1, 1], gamma all ones. RMS = sqrt(3) = 1.732, x_hat = [1.73, -0.58, 0.58, 0.58], RMS 1 but mean 0.58. LayerNorm gives [1.41, -1.41, 0, 0], mean exactly 0. Common mistakes: no dim in mean, missing keepdim=True, eps after the square root." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_01-1b_rmsnorm_example.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Why keepdim=True: (X * X).mean(dim=-1) is (2, 8) and X / rms fails, 64 against 8; with keepdim=True rms is (2, 8, 1) and each vector is divided by its own rms. Same for QK-Norm on (2, 4, 8, 16)." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_c01_keepdim.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 01, what you write: RMSNorm.forward. 1: rms = torch.sqrt((X * X).mean(dim=-1, keepdim=True) + self.eps). 2: X_hat = X / rms. 3: return self.gamma * X_hat." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_01d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-01-1:-Code-(1.5-pts.)">Task 01-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-01-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -7916,10 +7913,33 @@ a.anchor-link {
         <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">dim</span><span class="p">)</span>   <span class="c1"># learned scale, starts at 1</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-        <span class="c1"># TODO: compute rms, X_hat, and return gamma * X_hat</span>
-        <span class="k">pass</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: the root-mean-square of each vector.</span>
+        <span class="c1">#   Square X, average over the last dimension, add self.eps, take the square root.</span>
+        <span class="c1">#   Use .mean(dim=-1, keepdim=True) so rms has shape (..., 1).</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">rms</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: divide X by rms.</span>
+        <span class="c1">#   Broadcasting divides every entry of a vector by that vector's own rms.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">X_hat</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: scale X_hat by the learned self.gamma.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9ec44fbe">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check 01-1: compares your RMSNorm with torch.nn.RMSNorm on an off-center batch. Mean RMS 1.0, mean 0.321 (not 0)." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g01_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7993,23 +8013,15 @@ Mean of each output token (NOT forced to 0): &lt;some value that is clearly not 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f97ccc48">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a0de848">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-02-1:-Description-(0-pts.)">Task 02-1: Description (0 pts.)<a class="anchor-link" href="#Task-02-1:-Description-(0-pts.)">¶</a></h3><p><img alt="SiLU(x) = x * sigmoid(x): smooth, no corner at 0, small negative outputs for negative inputs. SiLU(-2) = -0.238, SiLU(1) = 0.731, SiLU(2) = 1.762; ReLU gives 0, 1, 2. Applied only to the gate branch." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_02-1b_silu.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="silu-Function-and-SwiGLU-Class"><code>silu</code> Function and <code>SwiGLU</code> Class<a class="anchor-link" href="#silu-Function-and-SwiGLU-Class">¶</a></h4><ol>
-<li>Complete <code>silu(X)</code>: return <code>X * torch.sigmoid(X)</code>.</li>
-<li>Complete <code>SwiGLU.forward(X)</code>:<ul>
-<li><code>g = silu(X @ self.W_gate.T)</code> (shape <code>(B, T, F)</code>)</li>
-<li><code>u = X @ self.W_up.T</code> (shape <code>(B, T, F)</code>)</li>
-<li>return <code>(g * u) @ self.W_down.T</code> (shape <code>(B, T, C)</code>)</li>
-</ul>
-</li>
-</ol>
-<p>The weight shapes follow our <code>LinearLayer</code> convention: <code>(out_features, in_features)</code>, applied as <code>X @ W.T</code>.</p>
+<h3 id="Task-02-1:-Description-(0-pts.)">Task 02-1: Description (0 pts.)<a class="anchor-link" href="#Task-02-1:-Description-(0-pts.)">¶</a></h3><p><img alt="SiLU(x) = x * sigmoid(x): smooth, no corner at 0, small negative outputs for negative inputs. SiLU(-2) = -0.238, SiLU(1) = 0.731, SiLU(2) = 1.762; ReLU gives 0, 1, 2. Applied only to the gate branch." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_02-1b_silu.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="What the gate does: gate inputs -3, 0, 2 give g = -0.14, 0, 1.76; with u = 5 everywhere, g * u = -0.71, 0, 8.81. The gate decides how much of the content passes." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_c02_gate.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 02, what you write: silu, 1: return X * torch.sigmoid(X). SwiGLU.forward, 2: g = silu(X @ self.W_gate.T); 3: u = X @ self.W_up.T; 4: return (g * u) @ self.W_down.T." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_02d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-02-1:-Code-(1.5-pts.)">Task 02-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-02-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8023,8 +8035,10 @@ Mean of each output token (NOT forced to 0): &lt;some value that is clearly not 
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">silu</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
-    <span class="c1"># TODO: return SiLU(X) = X * sigmoid(X)</span>
-    <span class="k">pass</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: SiLU(X) = X * sigmoid(X).</span>
+    <span class="c1">#   torch.sigmoid works on every entry at once.</span>
+    <span class="c1"># LINES: 1</span>
+    <span class="k">return</span> <span class="kc">None</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SwiGLU</span><span class="p">:</span>
@@ -8038,10 +8052,33 @@ Mean of each output token (NOT forced to 0): &lt;some value that is clearly not 
         <span class="bp">self</span><span class="o">.</span><span class="n">W_down</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">model_dim</span><span class="p">,</span> <span class="n">ffn_dim</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">ffn_dim</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-        <span class="c1"># TODO: compute the gate branch g, the up branch u, and project (g * u) down</span>
-        <span class="k">pass</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: the gate branch: X @ self.W_gate.T, then silu.</span>
+        <span class="c1">#   Shape (B, T, F).</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">g</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: the up branch: X @ self.W_up.T.</span>
+        <span class="c1">#   Shape (B, T, F).</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">u</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: multiply the branches entry by entry (g * u),</span>
+        <span class="c1">#   then project back down with @ self.W_down.T. Shape (B, T, C).</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a286bd1a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check 02-1: silu against F.silu; ReLU(-2) = 0, SiLU(-2) = -0.2384; SwiGLU output (2, 8, 64); weights (192, 64), (192, 64), (64, 192)." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g02_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8113,24 +8150,14 @@ Weight matrices: torch.Size([192, 64]) torch.Size([192, 64]) torch.Size([64, 192
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2826b3b6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=40fe048c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Task-03-1:-Description-(0-pts.)">Task 03-1: Description (0 pts.)<a class="anchor-link" href="#Task-03-1:-Description-(0-pts.)">¶</a></h3><p><img alt="RoPE by hand with Dh = 4 at position p = 1: x = [1, 2, 3, 4], rotate_half(x) = [-3, -4, 1, 2], cos = [0.540, 1.000, 0.540, 1.000], sin = [0.841, 0.010, 0.841, 0.010], RoPE(x) = [-1.984, 1.960, 2.462, 4.020]. Pair 0 turns by 1 radian and keeps its length. Applied to Q and K only, never V." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03-1a_rope_by_hand.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
-<img alt="start_pos picks the rows of the cos/sin tables (&lt;128, 16&gt;): cos = self.cos[start_pos:start_pos + T]. Whole prompt: rows 0 to 7; one new token with a KV cache: row 8; the Task 03-1 check: rows 57 to 64. The &lt;8, 16&gt; table broadcasts over X &lt;2, 4, 8, 16&gt;. Mistakes: ignoring start_pos, indexing one row, chunking dim=1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03-1b_rope_start_pos.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="RotaryEmbedding-Class"><code>RotaryEmbedding</code> Class<a class="anchor-link" href="#RotaryEmbedding-Class">¶</a></h4><p>The constructor (given) precomputes <code>self.cos</code> and <code>self.sin</code>, each of shape <code>(max_seq_len, Dh)</code>. You complete:</p>
-<ol>
-<li><code>rotate_half(X)</code>: split the last dimension in two with <code>x1, x2 = X.chunk(2, dim=-1)</code> and return <code>torch.cat([-x2, x1], dim=-1)</code>.</li>
-<li><code>forward(X, start_pos=0)</code>: <code>X</code> has shape <code>(B, H, T, Dh)</code>.<ul>
-<li>Slice the tables for positions <code>start_pos ... start_pos + T - 1</code>: <code>cos = self.cos[start_pos:start_pos + T]</code> (same for <code>sin</code>). Shape <code>(T, Dh)</code> broadcasts over <code>B</code> and <code>H</code>.</li>
-<li>Return <code>X * cos + self.rotate_half(X) * sin</code>.</li>
-</ul>
-</li>
-</ol>
-<p><code>start_pos</code> matters when generating with a KV cache: a new token at position 57 must be rotated by position 57's angle, not 0's.</p>
+<img alt="Task 03, what you write: rotate_half, 1: return torch.cat([-x2, x1], dim=-1). forward, 2: cos = self.cos[start_pos:start_pos + T] and the same for sin; 3: return X * cos + self.rotate_half(X) * sin." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_03d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-03-1:-Code-(1-pt.)">Task 03-1: Code (1 pt.)<a class="anchor-link" href="#Task-03-1:-Code-(1-pt.)">¶</a></h3>
 </div>
 </div>
@@ -8158,15 +8185,38 @@ Weight matrices: torch.Size([192, 64]) torch.Size([192, 64]) torch.Size([64, 192
         <span class="bp">self</span><span class="o">.</span><span class="n">sin</span> <span class="o">=</span> <span class="n">angles</span><span class="o">.</span><span class="n">sin</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">rotate_half</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
-        <span class="c1"># TODO: (x1, x2) -&gt; (-x2, x1) along the last dimension</span>
-        <span class="k">pass</span>
+        <span class="n">x1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>        <span class="c1"># the first half and the second half of the last dimension</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: swap the halves and negate the new first half.</span>
+        <span class="c1">#   torch.cat([-x2, x1], dim=-1)</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">start_pos</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="n">T</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
-        <span class="c1"># TODO: slice cos/sin for positions start_pos ... start_pos + T - 1, then rotate X</span>
-        <span class="k">pass</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: the rows of the tables for positions start_pos ... start_pos + T - 1.</span>
+        <span class="c1">#   cos = self.cos[start_pos:start_pos + T], and the same for sin.</span>
+        <span class="c1">#   Each is (T, Dh).</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="n">cos</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">sin</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: rotate: X * cos + self.rotate_half(X) * sin</span>
+        <span class="c1">#   The (T, Dh) tables broadcast over B and H.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="k">return</span> <span class="kc">None</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1317ac07">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check 03-1: rope_reference rotates every pair with a 2x2 rotation; your RoPE must match at start_pos 0 and 57, keep lengths, and leave position 0 unrotated." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g03_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8222,13 +8272,13 @@ Position 0 is not rotated: True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9196e887">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=478a6045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-03-2:-Description-(0-pts.)">Task 03-2: Description (0 pts.)<a class="anchor-link" href="#Task-03-2:-Description-(0-pts.)">¶</a></h3><h4 id="Relative-Position-Check">Relative Position Check<a class="anchor-link" href="#Relative-Position-Check">¶</a></h4><p>The claim from lecture: after RoPE, $q \cdot k$ depends only on how far apart the two tokens are. The cell below places the <strong>same</strong> query vector and the <strong>same</strong> key vector at positions (6, 2), then shifts both by 50 to (56, 52). Run it.</p>
+<h3 id="Task-03-2:-Description-(0-pts.)">Task 03-2: Description (0 pts.)<a class="anchor-link" href="#Task-03-2:-Description-(0-pts.)">¶</a></h3><h4 id="Relative-Position-Check">Relative Position Check<a class="anchor-link" href="#Relative-Position-Check">¶</a></h4><p><img alt="Run 03-2: the same query and key rotated to positions (6, 2), (56, 52) and (6, 5); compare the three dot products." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g03_relpos.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-03-2:-Code-(0-pts.)">Task 03-2: Code (0 pts.)<a class="anchor-link" href="#Task-03-2:-Code-(0-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8282,23 +8332,14 @@ Position 0 is not rotated: True
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7768f235">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=af960102">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-04-1:-Description-(0-pts.)">Task 04-1: Description (0 pts.)<a class="anchor-link" href="#Task-04-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Grouped-query attention: 4 query heads share 2 K/V heads, G = 2 per group. Before Q @ K^T each K/V head is copied G times with repeat_interleave(2, dim=1) giving [0, 0, 1, 1]; repeat gives [0, 1, 0, 1], the same shape but the wrong pairing. Q &lt;2, 4, 8, 16&gt;, K and V &lt;2, 2, 8, 16&gt; then &lt;2, 4, 8, 16&gt;, attn &lt;2, 4, 8, 8&gt;. QK-Norm before RoPE, V gets neither." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1a_gqa.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
-<img alt="Worked example, one head, T = 3: scores [[2,1,0],[1,3,1],[0,2,2]] divided by sqrt(4), positions above the diagonal set to -inf, softmax over each row gives [[1,0,0],[0.269,0.731,0],[0.155,0.422,0.422]]. Mask with -inf, not 0; softmax over dim=-1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1b_causal_mask.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="GroupedQueryAttention.forward"><code>GroupedQueryAttention.forward</code><a class="anchor-link" href="#GroupedQueryAttention.forward">¶</a></h4><p>Complete steps 1 through 8 from the data-flow table above. Useful operations:</p>
-<ul>
-<li><code>self.split_heads(X @ self.Wq.T, self.H)</code> gives <code>(B, H, T, Dh)</code>; use <code>self.H_kv</code> for K and V.</li>
-<li><code>self.q_norm.forward(...)</code>, <code>self.k_norm.forward(...)</code>, <code>self.rope.forward(..., start_pos)</code></li>
-<li><code>K.repeat_interleave(self.G, dim=1)</code> repeats each K/V head <code>G</code> times in a row.</li>
-<li><code>torch.tril(torch.ones(T, T, dtype=torch.bool))</code> builds the causal mask; <code>scores.masked_fill(~mask, float('-inf'))</code> applies it.</li>
-<li><code>F.softmax(scores, dim=-1)</code></li>
-</ul>
-<p>Store the attention weights in <code>self.attn</code> (the demo in Task 05 reads them).</p>
+<h3 id="Task-04-1:-Description-(0-pts.)">Task 04-1: Description (0 pts.)<a class="anchor-link" href="#Task-04-1:-Description-(0-pts.)">¶</a></h3><p><img alt="Worked example, one head, T = 3: scores [[2,1,0],[1,3,1],[0,2,2]] divided by sqrt(4), positions above the diagonal set to -inf, softmax over each row gives [[1,0,0],[0.269,0.731,0],[0.155,0.422,0.422]]. Mask with -inf, not 0; softmax over dim=-1." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04-1b_causal_mask.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 04, what you write: steps 3 to 6 of GQA. 1: QK-Norm on Q and K; 2: RoPE on Q and K with start_pos; 3: repeat_interleave(self.G, dim=1) on K and V; 4: scores = Q @ K^T / sqrt(Dh); 5: masked_fill with -inf, then softmax into self.attn. Order: QK-Norm, then RoPE, then repeat." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_04d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-04-1:-Code-(1.5-pts.)">Task 04-1: Code (1.5 pts.)<a class="anchor-link" href="#Task-04-1:-Code-(1.5-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8338,10 +8379,57 @@ Position 0 is not rotated: True
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">start_pos</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
         <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
-        <span class="c1"># TODO: steps 1-8 from the table above (store the attention weights in self.attn)</span>
-        <span class="k">pass</span>
+        <span class="c1"># Steps 1-2 (given): project, then split into heads</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wq</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">)</span>       <span class="c1"># (B, H, T, Dh)</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wk</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">H_kv</span><span class="p">)</span>    <span class="c1"># (B, H_kv, T, Dh)</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">split_heads</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wv</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">H_kv</span><span class="p">)</span>    <span class="c1"># (B, H_kv, T, Dh)</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: step 3, QK-Norm.</span>
+        <span class="c1">#   Q = self.q_norm.forward(Q), and the same for K with self.k_norm.</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: step 4, RoPE.</span>
+        <span class="c1">#   Q = self.rope.forward(Q, start_pos), and the same for K. V is never rotated.</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: step 5, share each K/V head with its G query heads.</span>
+        <span class="c1">#   K = K.repeat_interleave(self.G, dim=1), and the same for V.</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="n">K</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: step 6, the scaled scores.</span>
+        <span class="c1">#   (Q @ K.transpose(-1, -2)) / math.sqrt(self.Dh). Shape (B, H, T, T).</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">))</span>      <span class="c1"># True on and below the diagonal</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 5: hide the future with scores.masked_fill(~mask, float('-inf')),</span>
+        <span class="c1">#   then softmax over the last dimension and store it in self.attn.</span>
+        <span class="c1"># LINES: 2</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attn</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># Steps 7-8 (given): weighted sum of the values, merge the heads, output projection</span>
+        <span class="n">ctx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">merge_heads</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">attn</span> <span class="o">@</span> <span class="n">V</span><span class="p">)</span>             <span class="c1"># (B, T, H*Dh)</span>
+        <span class="k">return</span> <span class="n">ctx</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">Wo</span><span class="o">.</span><span class="n">T</span>                            <span class="c1"># (B, T, C)</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7fcc6fd0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check 04-1: GQA against torch.nn.RMSNorm, rope_reference and PyTorch's fused attention. Attention (2, 4, 8, 8), rows sum to 1, no future attention, K/V rows 32 vs 64." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g04_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8447,14 +8535,14 @@ K/V weight rows vs. Q weight rows: 32 vs 64
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8c4443f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c8227232">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-05-1:-Description-(0-pts.)">Task 05-1: Description (0 pts.)<a class="anchor-link" href="#Task-05-1:-Description-(0-pts.)">¶</a></h3><p><img alt="One irishQwen block: X = X + SA.forward(LN1.forward(X), start_pos); X = X + FFN.forward(LN2.forward(X)). Pre-norm RMSNorm before masked GQA (with QK-Norm and RoPE) and SwiGLU, residual adds after each. Weights: 64 + 64 for the norms, 12,320 for attention, 36,864 for the FFN, 49,312 per block. Normalize the copy, not the stream." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_05-1a_block.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<h4 id="QwenBlock-Class"><code>QwenBlock</code> Class<a class="anchor-link" href="#QwenBlock-Class">¶</a></h4><p>The constructor (given) builds <code>LN1</code>, <code>SA</code>, <code>LN2</code>, and <code>FFN</code>. Complete <code>forward</code> using the two lines in the table above, then return <code>X</code>.</p>
+<h3 id="Task-05-1:-Description-(0-pts.)">Task 05-1: Description (0 pts.)<a class="anchor-link" href="#Task-05-1:-Description-(0-pts.)">¶</a></h3><p><img alt="One irishQwen block: X = X + SA.forward(LN1.forward(X), start_pos); X = X + FFN.forward(LN2.forward(X)). Pre-norm RMSNorm before masked GQA (with QK-Norm and RoPE) and SwiGLU, residual adds after each. Weights: 64 + 64 for the norms, 12,320 for attention, 36,864 for the FFN, 49,312 per block. Normalize the copy, not the stream." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_05-1a_block.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 05, what you write: 1: X = X + self.SA.forward(self.LN1.forward(X), start_pos). 2: X = X + self.FFN.forward(self.LN2.forward(X))." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_05d_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-05-1:-Code-(1-pt.)">Task 05-1: Code (1 pt.)<a class="anchor-link" href="#Task-05-1:-Code-(1-pt.)">¶</a></h3>
 </div>
 </div>
@@ -8479,10 +8567,31 @@ K/V weight rows vs. Q weight rows: 32 vs 64
         <span class="bp">self</span><span class="o">.</span><span class="n">FFN</span> <span class="o">=</span> <span class="n">SwiGLU</span><span class="p">(</span><span class="n">model_dim</span><span class="p">,</span> <span class="n">ffn_dim</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">start_pos</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
-        <span class="c1"># TODO: attention sub-block with residual, then FFN sub-block with residual</span>
-        <span class="k">pass</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: the attention sub-block.</span>
+        <span class="c1">#   Normalize with self.LN1, attend with self.SA (pass start_pos),</span>
+        <span class="c1">#   and add the result to X.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: the FFN sub-block.</span>
+        <span class="c1">#   Normalize with self.LN2, run self.FFN, add the result to X.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">return</span> <span class="n">X</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bc3a4b5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><img alt="Check 05-1: the block against its two residual lines, four stacked blocks, and 49,312 parameters in one block." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g05_check.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8542,14 +8651,13 @@ Parameters in one block: 49312
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95e10cc0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f7ae54f6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-05-2:-Description-(0-pts.)">Task 05-2: Description (0 pts.)<a class="anchor-link" href="#Task-05-2:-Description-(0-pts.)">¶</a></h3><h4 id="Causal-Masking-on-Real-Text">Causal Masking on Real Text<a class="anchor-link" href="#Causal-Masking-on-Real-Text">¶</a></h4><p>The cell below encodes a Shakespeare prompt with the irishQwen tokenizer, embeds it with a random embedding table, runs it through your block, and prints the attention weights of head 0 for the <strong>first</strong> and <strong>last</strong> tokens.</p>
-<p>Then it runs a second experiment: it changes <strong>only the last token</strong> of the prompt and checks which output positions change.</p>
+<h3 id="Task-05-2:-Description-(0-pts.)">Task 05-2: Description (0 pts.)<a class="anchor-link" href="#Task-05-2:-Description-(0-pts.)">¶</a></h3><h4 id="Causal-Masking-on-Real-Text">Causal Masking on Real Text<a class="anchor-link" href="#Causal-Masking-on-Real-Text">¶</a></h4><p><img alt="Run 05-2: Thou art more lovely as 10 tokens, T h ou a r t m ore love ly, through your block; prints head 0's attention for the first and last tokens and which outputs change when only the last token changes." src="https://10124.williamtheisen.com/static/labs/lab03/plates/plate_g05_shakespeare.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 <h3 id="Task-05-2:-Code-(0-pts.)">Task 05-2: Code (0 pts.)<a class="anchor-link" href="#Task-05-2:-Code-(0-pts.)">¶</a></h3>
 </div>
 </div>
@@ -8645,7 +8753,7 @@ Parameters in one block: 49312
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">"Not running in Colab: use File &gt; Download &gt; .html (or jupyter nbconvert) instead."</span><span class="p">)</span>
 
-<span class="c1"># TODO: Uncomment the line below and run to generate the file to submit on Canvas</span>
+<span class="c1"># <span class="todo-keyword">TODO</span>: Uncomment the line below and run to generate the file to submit on Canvas</span>
 <span class="c1">#export_notebook()</span>
 </pre></div>
 </div>
