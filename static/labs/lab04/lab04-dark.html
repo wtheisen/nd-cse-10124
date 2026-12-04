@@ -8120,14 +8120,17 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">alpaca_to_messages</span><span class="p">(</span><span class="n">entry</span><span class="p">):</span>
     <span class="n">user</span> <span class="o">=</span> <span class="n">entry</span><span class="p">[</span><span class="s2">"instruction"</span><span class="p">]</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 1: if the entry has a non-empty "input", add "\n\n" and then the input to user.</span>
-    <span class="c1">#   entry.get("input", "") gives "" when there is no "input", and "" counts as False in an if.</span>
+    <span class="c1">#   entry.get("input", "") gives "" when there is no "input",</span>
+    <span class="c1">#   and "" counts as False in an if.</span>
     <span class="c1"># LINES: 2</span>
     <span class="o">...</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: return the two messages:</span>
     <span class="c1">#   [{"role": "user", "content": user}, {"role": "assistant", "content": entry["output"]}]</span>
     <span class="c1"># LINES: 4</span>
-    <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">chat_template_pieces</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
@@ -8136,11 +8139,13 @@ a.anchor-link {
         <span class="n">role</span><span class="p">,</span> <span class="n">content</span> <span class="o">=</span> <span class="n">message</span><span class="p">[</span><span class="s2">"role"</span><span class="p">],</span> <span class="n">message</span><span class="p">[</span><span class="s2">"content"</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">role</span> <span class="o">==</span> <span class="s2">"assistant"</span><span class="p">:</span>
             <span class="c1"># <span class="todo-keyword">TODO</span> 3: append four pieces, in this order (the plate's table):</span>
-            <span class="c1">#   ("&lt;|im_start|&gt;assistant\n", False), (content, True), ("&lt;|im_end|&gt;", True), ("\n", False)</span>
+            <span class="c1">#   ("&lt;|im_start|&gt;assistant\n", False), (content, True), ("&lt;|im_end|&gt;", True),</span>
+            <span class="c1">#   ("\n", False)</span>
             <span class="c1"># LINES: 4</span>
             <span class="o">...</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># <span class="todo-keyword">TODO</span> 4: append one untrained piece: f"&lt;|im_start|&gt;{role}\n" + content + "&lt;|im_end|&gt;\n"</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 4: append one untrained piece:</span>
+            <span class="c1">#   f"&lt;|im_start|&gt;{role}\n" + content + "&lt;|im_end|&gt;\n"</span>
             <span class="c1"># LINES: 1</span>
             <span class="o">...</span>
     <span class="k">return</span> <span class="n">pieces</span>
@@ -8259,19 +8264,24 @@ friend&lt;|im_end|&gt;
     <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">is_trained</span> <span class="ow">in</span> <span class="n">chat_template_pieces</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
         <span class="c1"># <span class="todo-keyword">TODO</span> 1: turn this piece's text into token ids with tok.encode</span>
         <span class="c1"># LINES: 1</span>
-        <span class="n">piece_ids</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span> 2: add piece_ids to the end of ids, and one is_trained flag per id to trained:</span>
+        <span class="n">piece_ids</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: add piece_ids to the end of ids,</span>
+        <span class="c1">#   and one is_trained flag per id to trained:</span>
         <span class="c1">#   [is_trained] * len(piece_ids) is a list of that flag, repeated once per id</span>
         <span class="c1"># LINES: 2</span>
-        <span class="o">...</span>
+        <span class="n">ids</span> <span class="o">+=</span> <span class="p">[]</span>
+        <span class="n">trained</span> <span class="o">+=</span> <span class="p">[]</span>
     <span class="k">return</span> <span class="n">ids</span><span class="p">,</span> <span class="n">trained</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">build_example</span><span class="p">(</span><span class="n">messages</span><span class="p">):</span>
     <span class="n">ids</span><span class="p">,</span> <span class="n">trained</span> <span class="o">=</span> <span class="n">tokenize_conversation</span><span class="p">(</span><span class="n">messages</span><span class="p">)</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 3: the inputs are every id except the last one (a slice)</span>
     <span class="c1"># LINES: 1</span>
-    <span class="n">X_ids</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">X_ids</span> <span class="o">=</span> <span class="kc">None</span>
+
     <span class="n">counted</span> <span class="o">=</span> <span class="n">trained</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>        <span class="c1"># the target at position t is ids[t + 1], so its flag is trained[t + 1]</span>
     <span class="n">Y_ids</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">y</span><span class="p">,</span> <span class="n">keep</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">counted</span><span class="p">):</span>
@@ -8470,16 +8480,21 @@ targets counted: 2 / 17
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">masked_loss_and_grad</span><span class="p">(</span><span class="n">Y_hat</span><span class="p">,</span> <span class="n">Y</span><span class="p">):</span>
     <span class="n">mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">Y</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">!=</span> <span class="n">PAD</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>     <span class="c1"># (B, T): 1 where the target counts, 0 where it is PAD</span>
     <span class="n">N</span> <span class="o">=</span> <span class="n">mask</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">clamp_min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                 <span class="c1"># how many targets count (at least 1, so we never divide by 0)</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 1: every position's cross-entropy, shape (B, T):</span>
     <span class="c1">#   -(Y * torch.log(Y_hat.clamp_min(1e-12))).sum(dim=-1)</span>
     <span class="c1"># LINES: 1</span>
-    <span class="n">token_loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">mask</span><span class="p">)</span>
+    <span class="n">token_loss</span> <span class="o">=</span> <span class="kc">None</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: the loss: token_loss times mask, summed over everything, divided by N</span>
     <span class="c1"># LINES: 1</span>
-    <span class="n">loss</span> <span class="o">=</span> <span class="n">token_loss</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span> 3: the gradient at the logits: (Y_hat - Y), times mask.unsqueeze(-1), divided by N</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: the gradient at the logits:</span>
+    <span class="c1">#   (Y_hat - Y), times mask.unsqueeze(-1), divided by N</span>
     <span class="c1"># LINES: 1</span>
-    <span class="n">dA</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">Y_hat</span><span class="p">)</span>
+    <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span>
+
     <span class="k">return</span> <span class="n">loss</span><span class="p">,</span> <span class="n">dA</span>
 </pre></div>
 </div>
@@ -8648,16 +8663,20 @@ dA matches autograd: True
     <span class="c1"># <span class="todo-keyword">TODO</span> 1: the 8 chat-token rows take their gradient first: chat_rows.backward(dA)</span>
     <span class="c1"># LINES: 1</span>
     <span class="o">...</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: pass the gradient through the frozen LM head: dA = dA @ model.lm_head.W</span>
     <span class="c1"># LINES: 1</span>
-    <span class="o">...</span>
+    <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 3: pass it through the frozen final RMSNorm: dA = model.final_ln.backward(dA)</span>
     <span class="c1"># LINES: 1</span>
-    <span class="o">...</span>
+    <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span>
+
     <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">transformer_blocks</span><span class="p">[</span><span class="o">-</span><span class="n">n_train_blocks</span><span class="p">:]):</span>     <span class="c1"># blocks 27, 26, 25, 24: top first</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span> 4: backward through this block; it returns the gradient for the block below it</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: backward through this block;</span>
+        <span class="c1">#   it returns the gradient for the block below it</span>
         <span class="c1"># LINES: 1</span>
-        <span class="o">...</span>
+        <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span>
 </pre></div>
 </div>
 </div>
@@ -8766,15 +8785,21 @@ chat-token rows gradient shape: (8, 1024)
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">sft_step</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">chat_rows</span><span class="p">):</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span> 1: the forward pass (Y_hat = model.forward(X)), then the masked loss and its gradient (Task 03)</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 1: the forward pass (Y_hat = model.forward(X)), then</span>
+    <span class="c1">#   the masked loss and its gradient (Task 03)</span>
     <span class="c1"># LINES: 2</span>
-    <span class="n">loss</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">Y_hat</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">loss</span><span class="p">,</span> <span class="n">dA</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
     <span class="c1"># <span class="todo-keyword">TODO</span> 2: the backward pass through the chat rows and the top N_TRAIN_BLOCKS blocks (Task 04)</span>
     <span class="c1"># LINES: 1</span>
     <span class="o">...</span>
-    <span class="c1"># <span class="todo-keyword">TODO</span> 3: update the weights (optimizer.step()), then copy the chat-token rows into the LM head (chat_rows.write_back())</span>
+
+    <span class="c1"># <span class="todo-keyword">TODO</span> 3: update the weights (optimizer.step()), then</span>
+    <span class="c1">#   copy the chat-token rows into the LM head (chat_rows.write_back())</span>
     <span class="c1"># LINES: 2</span>
     <span class="o">...</span>
+
     <span class="k">return</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 </pre></div>
 </div>
