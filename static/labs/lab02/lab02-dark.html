@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>lab02_fa26</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>stu2</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7899,8 +7899,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p>Run the cell below in Google Colab to download the course repository and import <code>irishGPT.utilities</code> for reading the training files.</p>
-<p><strong>Sanity check:</strong> the cell should finish with the utilities module imported. Repository download messages may vary. Resolve any import error before continuing.</p>
+<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p><img alt="Task 00, nothing to write: run one cell in Colab. It clones the course repository, whose Datasets folder has the three training texts, and imports irishGPT.utilities as uts." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_00d_setup.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7961,11 +7960,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-01A:-Inspect-the-byte-representation">Task 01A: Inspect the byte representation<a class="anchor-link" href="#Task-01A:-Inspect-the-byte-representation">¶</a></h3><p><img alt="Text starts as UTF-8 bytes, integers 0 to 255, each one a starting token whose ID is its byte value: r 114, u 117, g 103, space 32, p 112, h 104. The prompt is 36 bytes. Some characters take more bytes: e-acute is [195, 169], a four-leaf clover [240, 159, 141, 128]. An ID is a name, not an amount." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01-1_bytes.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Store <code>rug pug hug pun bun hugs run gun bug</code> in a variable named <code>prompt</code>. Print the string and the list produced by encoding it as UTF-8 bytes. These characters each use one byte; that is not true for every Unicode character.</p>
-<p><strong>Sanity check:</strong> the list should contain 36 integers, including <code>32</code> for each space.</p>
-<p><strong>Grading (2.0 total for Task 01):</strong> byte representation (0.5); pair-counting and merging functions (1.0); merge demonstration (0.5).</p>
-<p><strong>LINES:</strong> about 3 for this cell</p>
+<h3 id="Task-01A:-Inspect-the-byte-representation">Task 01A: Inspect the byte representation<a class="anchor-link" href="#Task-01A:-Inspect-the-byte-representation">¶</a></h3><p><img alt="Text starts as UTF-8 bytes, integers 0 to 255, each one a starting token whose ID is its byte value: r 114, u 117, g 103, space 32, p 112, h 104. The prompt is 36 bytes. Some characters take more bytes: e-acute is [195, 169], a four-leaf clover [240, 159, 141, 128]. An ID is a name, not an amount." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01-1_bytes.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 01A, what you write: 1 prompt = 'rug pug hug pun bun hugs run gun bug'; 2 print(prompt); 3 print(list(prompt.encode('utf-8'))). Check: 36 integers, 32 for each space." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01a_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7977,11 +7973,17 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span>: add the string to a variable called "prompt"</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span> 1: store the text  rug pug hug pun bun hugs run gun bug  in prompt, as a string (in quotes).</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">prompt</span> <span class="o">=</span> <span class="kc">None</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Print the variable</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: print prompt.</span>
+<span class="c1"># LINES: 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: print the variables tokens</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: print prompt's UTF-8 bytes as a list of integers: list(prompt.encode('utf-8'))</span>
+<span class="c1"># LINES: 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8008,11 +8010,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-01B:-Count-and-merge-adjacent-pairs">Task 01B: Count and merge adjacent pairs<a class="anchor-link" href="#Task-01B:-Count-and-merge-adjacent-pairs">¶</a></h3><p><img alt="BPE counts adjacent pairs: (117, 103) ug 5 times, (117, 110) un 4, (110, 32) n-space 4, (103, 32) g-space 3, (114, 117) ru 2. merge_pair(tokens, (117, 103), 257) replaces each ug with 257, scanning left to right: 36 tokens become 31. Decoding gives the same text. The tokenizers in Tasks 02 and 03 reserve 256 and 257 for &lt;|sos|&gt; and &lt;|eos|&gt;, so their merges start at 258." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01-2_merge.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>The pairs <code>(117, 103)</code> and <code>(117, 110)</code> represent <code>ug</code> and <code>un</code>. <strong>BPE</strong> counts adjacent pairs and replaces a frequent pair with a new token ID.</p>
-<p>Complete <code>count_pairs(tokens)</code> so it returns a <code>Counter</code> of every adjacent pair. Complete <code>merge_pair(tokens, target_pair, combined_id)</code> so it scans left to right, replaces each non-overlapping occurrence of the target pair, and preserves all other tokens in order.</p>
-<p><strong>Sanity check:</strong> counting <code>[1, 2, 1, 2]</code> should give two occurrences of <code>(1, 2)</code> and one of <code>(2, 1)</code>. Merging <code>(1, 2)</code> into ID <code>3</code> should produce <code>[3, 3]</code>.</p>
-<p><strong>LINES:</strong> about 2 for counting and 8 for merging</p>
+<h3 id="Task-01B:-Count-and-merge-adjacent-pairs">Task 01B: Count and merge adjacent pairs<a class="anchor-link" href="#Task-01B:-Count-and-merge-adjacent-pairs">¶</a></h3><p><img alt="BPE counts adjacent pairs: (117, 103) ug 5 times, (117, 110) un 4, (110, 32) n-space 4, (103, 32) g-space 3, (114, 117) ru 2. merge_pair(tokens, (117, 103), 257) replaces each ug with 257, scanning left to right: 36 tokens become 31. Decoding gives the same text. The tokenizers in Tasks 02 and 03 reserve 256 and 257 for &lt;|sos|&gt; and &lt;|eos|&gt;, so their merges start at 258." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01-2_merge.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="merge_pair step by step on hugs [104, 117, 103, 115], merging (117, 103) into 257: i = 0 no match, append 104; i = 1 match, append 257, i jumps to 3; i = 3 last token, append 115. Result [104, 257, 115]." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_c01_merge_trace.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 01B, what you write: count_pairs, 1 pair_counts[pair] += 1 inside the given loop. merge_pair, 2 is_match = i &lt; len(tokens) - 1 and (tokens[i], tokens[i + 1]) == target_pair; 3 append combined_id; 4 append tokens[i]." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01b_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8026,19 +8026,40 @@ a.anchor-link {
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
 
+
 <span class="k">def</span><span class="w"> </span><span class="nf">count_pairs</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
     <span class="n">pair_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
 
-    <span class="c1"># <span class="todo-keyword">TODO</span>: Finish the count_pairs function</span>
-    <span class="c1"># LINES: 2</span>
+    <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>      <span class="c1"># every adjacent pair: (t0, t1), (t1, t2), ...</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: add 1 to this pair's count in pair_counts.</span>
+        <span class="c1">#   A Counter starts every count at 0, so pair_counts[pair] += 1 works the first time too.</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">pair_counts</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">0</span>
 
     <span class="k">return</span> <span class="n">pair_counts</span>
 
+
 <span class="k">def</span><span class="w"> </span><span class="nf">merge_pair</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">target_pair</span><span class="p">,</span> <span class="n">combined_id</span><span class="p">):</span>
     <span class="n">merged_tokens</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>                                       <span class="c1"># where we are in tokens</span>
 
-    <span class="c1"># <span class="todo-keyword">TODO</span>: Finish the merge_pair function</span>
-    <span class="c1"># LINES: 8</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: True when a pair starts at i AND it is the target pair:</span>
+        <span class="c1">#   i &lt; len(tokens) - 1 and (tokens[i], tokens[i + 1]) == target_pair</span>
+        <span class="c1">#   (the first check stops us reading past the end at the last token)</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">is_match</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">is_match</span><span class="p">:</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 3: the pair becomes one token: add combined_id to merged_tokens.</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">merged_tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>                              <span class="c1"># skip both tokens of the pair</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 4: no match: add tokens[i] to merged_tokens, unchanged.</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">merged_tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="k">return</span> <span class="n">merged_tokens</span>
 </pre></div>
@@ -8053,10 +8074,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-01C:-Apply-one-BPE-merge">Task 01C: Apply one BPE merge<a class="anchor-link" href="#Task-01C:-Apply-one-BPE-merge">¶</a></h3><p>Use your functions on the byte representation of <code>prompt</code>. Store the pair counts in <code>pairs_counts</code>. The supplied code selects the most frequent pair; merge it using ID <code>257</code> and store the result in <code>merged_tokens</code>.</p>
-<p>Here, <code>257</code> is a demonstration ID. The tokenizer classes below reserve <code>256</code> and <code>257</code> for special tokens, so their learned merges start at <code>258</code>.</p>
-<p><strong>Sanity check:</strong> the sequence should shrink from 36 IDs to 31. The underlying text is unchanged; one ID now represents each occurrence of the selected pair.</p>
-<p><strong>LINES:</strong> about 2</p>
+<h3 id="Task-01C:-Apply-one-BPE-merge">Task 01C: Apply one BPE merge<a class="anchor-link" href="#Task-01C:-Apply-one-BPE-merge">¶</a></h3><p><img alt="Task 01C, what you write: 1 pairs_counts = count_pairs(tokens); 2 merged_tokens = merge_pair(tokens, most_common_pair, 257). Check: 36 ids become 31." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_01c_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8069,15 +8087,20 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="n">prompt</span> <span class="o">=</span> <span class="s1">'rug pug hug pun bun hugs run gun bug'</span>
+<span class="n">tokens</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">prompt</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span>            <span class="c1"># the prompt's bytes: 36 integers</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Length of prompt before merging:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">prompt</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Unmerged Prompt:'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">prompt</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Length of prompt before merging:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Unmerged Prompt:'</span><span class="p">,</span> <span class="n">tokens</span><span class="p">)</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Count the pairs of our prompt</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 1: count every adjacent pair in tokens with your count_pairs function.</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">pairs_counts</span> <span class="o">=</span> <span class="kc">None</span>
 
-<span class="n">most_common_pair</span> <span class="o">=</span> <span class="n">pairs_counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">most_common_pair</span> <span class="o">=</span> <span class="n">pairs_counts</span><span class="o">.</span><span class="n">most_common</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>   <span class="c1"># the pair with the highest count</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Merge the most common pair in our prompt, using token id 257 as the new token</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: replace most_common_pair with the new id 257, using your merge_pair function.</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">merged_tokens</span> <span class="o">=</span> <span class="kc">None</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Length of prompt after merging:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">merged_tokens</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Merged Prompt:'</span><span class="p">,</span> <span class="n">merged_tokens</span><span class="p">)</span>
@@ -8120,13 +8143,9 @@ Merged Prompt: [114, 257, 32, 112, 257, 32, 104, 257, 32, 112, 117, 110, 32, 98,
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-02A:-Complete-the-tokenizer">Task 02A: Complete the tokenizer<a class="anchor-link" href="#Task-02A:-Complete-the-tokenizer">¶</a></h3><p><img alt="A tokenizer is a list of merges. Trained on the prompt, the first four: 258 = u + g (5 times, prompt 31 tokens), 259 = u + n (4, 27), 260 = un + space (4, 23), 261 = ug + space (3, 20). Encoding applies merges in the order learned. The same prompt is 36 bytes, 30 tokens with the Jabberwocky tokenizer, 29 zoomer, 28 Shakespeare. IDs from different vocabularies do not share a meaning." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_02_bpe_tokenizer.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p><code>Simple_Tokenizer</code> repeats Task 01’s merge process to build a <strong>vocabulary</strong> and <strong>merge rules</strong>.</p>
-<p>Complete the pair-counting and merging methods using the same logic as Task 01. In <code>train</code>, count pairs, assign the next available ID, merge the selected pair, and record the result in both <code>self.merges</code> and <code>self.vocab</code>. Vocabulary entries for learned tokens should contain the concatenated bytes of their two components.</p>
-<p>Read the supplied methods: <code>encode</code> applies learned merges in order; <code>decode</code> joins the stored bytes to reconstruct text.</p>
-<p><strong>Sanity check:</strong> learned IDs must start after the 256 byte IDs and two reserved IDs. For the ordinary prompt used here, decoding its encoding should recover the original text.</p>
-<p><strong>Grading (3.0 total for Task 02):</strong> working tokenizer implementation (2.0); training and comparing all three datasets (1.0).</p>
-<p><strong>LINES:</strong> about 2 for counting, 8 for merging, and 5 in <code>train</code></p>
+<h3 id="Task-02A:-Complete-the-tokenizer">Task 02A: Complete the tokenizer<a class="anchor-link" href="#Task-02A:-Complete-the-tokenizer">¶</a></h3><p><img alt="A tokenizer is a list of merges. Trained on the prompt, the first four: 258 = u + g (5 times, prompt 31 tokens), 259 = u + n (4, 27), 260 = un + space (4, 23), 261 = ug + space (3, 20). Encoding applies merges in the order learned. The same prompt is 36 bytes, 30 tokens with the Jabberwocky tokenizer, 29 zoomer, 28 Shakespeare. IDs from different vocabularies do not share a meaning." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_02_bpe_tokenizer.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Inside train, the first four loops on the prompt: 258 = u + g (31 tokens left), 259 = u + n (27), 260 = un + space (23), 261 = ug + space (20). self.merges stores the rule, self.vocab the bytes." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_c02_train_loop.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 02A, what you write: blanks 1 to 4 are the Task 01B answers inside the class. train: 5 pairs = self._count_pairs(tokens); 6 combined_id = vocab_size + i; 7 tokens = self._merge_pair(...); 8 self.merges[target_pair] = combined_id; 9 self.vocab[combined_id] = the two halves' bytes joined." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_02a_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8160,29 +8179,51 @@ Merged Prompt: [114, 257, 32, 112, 257, 32, 104, 257, 32, 112, 117, 110, 32, 98,
     <span class="k">def</span><span class="w"> </span><span class="nf">_count_pairs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">counts</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="n">pair_counts</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
 
-        <span class="c1"># <span class="todo-keyword">TODO</span>: Finish the _count_pairs function</span>
-        <span class="c1"># LINES: 2</span>
+        <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">tokens</span><span class="p">,</span> <span class="n">tokens</span><span class="p">[</span><span class="mi">1</span><span class="p">:]):</span>      <span class="c1"># every adjacent pair: (t0, t1), (t1, t2), ...</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 1: add 1 to this pair's count in pair_counts.</span>
+            <span class="c1">#   A Counter starts every count at 0, so pair_counts[pair] += 1 works the first time too.</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">pair_counts</span><span class="p">[</span><span class="n">pair</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">0</span>
 
         <span class="k">return</span> <span class="n">pair_counts</span>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_merge_pair</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">target_pair</span><span class="p">,</span> <span class="n">combined_id</span><span class="p">):</span>
         <span class="n">merged_tokens</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>                                       <span class="c1"># where we are in tokens</span>
 
-        <span class="c1"># <span class="todo-keyword">TODO</span>: Finish the _merge_pair function</span>
-        <span class="c1"># LINES: 8</span>
+        <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens</span><span class="p">):</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 2: True when a pair starts at i AND it is the target pair:</span>
+            <span class="c1">#   i &lt; len(tokens) - 1 and (tokens[i], tokens[i + 1]) == target_pair</span>
+            <span class="c1">#   (the first check stops us reading past the end at the last token)</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">is_match</span> <span class="o">=</span> <span class="kc">None</span>
+
+            <span class="k">if</span> <span class="n">is_match</span><span class="p">:</span>
+                <span class="c1"># <span class="todo-keyword">TODO</span> 3: the pair becomes one token: add combined_id to merged_tokens.</span>
+                <span class="c1"># LINES: 1</span>
+                <span class="n">merged_tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">2</span>                              <span class="c1"># skip both tokens of the pair</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># <span class="todo-keyword">TODO</span> 4: no match: add tokens[i] to merged_tokens, unchanged.</span>
+                <span class="c1"># LINES: 1</span>
+                <span class="n">merged_tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
         <span class="k">return</span> <span class="n">merged_tokens</span>
 
+
     <span class="k">def</span><span class="w"> </span><span class="nf">train</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">max_vocab_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">):</span>
-        <span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">)</span>
+        <span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">)</span>                 <span class="c1"># 258: the 256 bytes and the 2 special tokens</span>
         <span class="n">num_merges</span> <span class="o">=</span> <span class="n">max_vocab_size</span> <span class="o">-</span> <span class="n">vocab_size</span>
 
         <span class="n">text_bytes</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">)</span>
         <span class="n">tokens</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">text_bytes</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
-            <span class="c1"># <span class="todo-keyword">TODO</span>: Count the pairs</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 5: count every adjacent pair in tokens with self._count_pairs</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">pairs</span> <span class="o">=</span> <span class="kc">None</span>
 
             <span class="c1"># This code will handle us having no more pairs to merge</span>
             <span class="k">try</span><span class="p">:</span>
@@ -8190,13 +8231,22 @@ Merged Prompt: [114, 257, 32, 112, 257, 32, 104, 257, 32, 112, 117, 110, 32, 98,
             <span class="k">except</span><span class="p">:</span>
                 <span class="k">break</span>
 
-            <span class="c1"># <span class="todo-keyword">TODO</span>: Calculate the id for our new pair</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 6: the id for the new token: vocab_size + i (so the first merge gets 258)</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">combined_id</span> <span class="o">=</span> <span class="kc">None</span>
 
-            <span class="c1"># <span class="todo-keyword">TODO</span>: Merge the pair with the new id</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 7: replace target_pair with combined_id everywhere in tokens, with self._merge_pair</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="n">tokens</span> <span class="o">=</span> <span class="kc">None</span>
 
-            <span class="c1"># <span class="todo-keyword">TODO</span>: Save the id for the new pair in self.merges {pair -&gt; id}</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 8: remember the merge rule: target_pair now becomes combined_id</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">merges</span><span class="p">[</span><span class="n">target_pair</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
-            <span class="c1"># <span class="todo-keyword">TODO</span>: Save what the id represents in self.vocab {id -&gt; str}</span>
+            <span class="c1"># <span class="todo-keyword">TODO</span> 9: what the new token stands for: its two halves' bytes, joined:</span>
+            <span class="c1">#   self.vocab[target_pair[0]] + self.vocab[target_pair[1]]</span>
+            <span class="c1"># LINES: 1</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">combined_id</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tokens</span><span class="p">):</span>
         <span class="n">text_bytes</span> <span class="o">=</span> <span class="sa">b</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vocab</span><span class="p">[</span><span class="n">token</span><span class="p">]</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">tokens</span><span class="p">)</span>
@@ -8231,17 +8281,7 @@ Merged Prompt: [114, 257, 32, 112, 257, 32, 104, 257, 32, 112, 117, 110, 32, 98,
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-02B:-Compare-training-texts">Task 02B: Compare training texts<a class="anchor-link" href="#Task-02B:-Compare-training-texts">¶</a></h3><p>Create three separate <code>Simple_Tokenizer()</code> instances named <code>jabber_tokenizer</code>, <code>zoomer_tokenizer</code>, and <code>shakes_tokenizer</code>. Train each with <code>max_vocab_size=512</code> on its corresponding supplied training string:</p>
-<ol>
-<li><code>Datasets/jabberwocky.txt</code></li>
-<li><code>Datasets/zoomer.txt</code></li>
-<li><code>Datasets/shakespeare.txt</code></li>
-</ol>
-<p>Use <code>Simple_Tokenizer</code> for all three instances in this task. <code>Regex_Tokenizer</code> is introduced in Task 03.</p>
-<p>Print each tokenizer’s encoding of the same prompt and compare sequence lengths. Different training texts produce different <strong>merge rules</strong>; IDs from separate vocabularies do not have a shared meaning.</p>
-<p><strong>Sanity check:</strong> each tokenizer should encode the prompt successfully. Compare the sequences with the reference below, and check that decoding each sequence recovers <code>prompt</code>.</p>
-<p>The Shakespeare training run may take roughly 10 minutes. Let it finish before continuing.</p>
-<p><strong>LINES:</strong> about 6</p>
+<h3 id="Task-02B:-Compare-training-texts">Task 02B: Compare training texts<a class="anchor-link" href="#Task-02B:-Compare-training-texts">¶</a></h3><p><img alt="Task 02B, what you write: three Simple_Tokenizers, jabber_tokenizer, zoomer_tokenizer and shakes_tokenizer, each trained on its text with a vocab of 512. Shakespeare takes about 10 minutes." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_02b_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8260,21 +8300,25 @@ Merged Prompt: [114, 257, 32, 112, 257, 32, 104, 257, 32, 112, 117, 110, 32, 98,
 <span class="n">zoomer_training_str</span> <span class="o">=</span> <span class="n">uts</span><span class="o">.</span><span class="n">get_file_as_string</span><span class="p">(</span><span class="s1">'Datasets/zoomer.txt'</span><span class="p">)</span>
 <span class="n">shakespeare_training_str</span> <span class="o">=</span> <span class="n">uts</span><span class="o">.</span><span class="n">get_file_as_string</span><span class="p">(</span><span class="s1">'Datasets/shakespeare.txt'</span><span class="p">)</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Simple_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the jabberwocky_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 1: make a Simple_Tokenizer() called jabber_tokenizer,</span>
+<span class="c1">#   then train it on jabberwocky_training_str with a vocab of 512: jabber_tokenizer.train(..., 512)</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">jabber_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">jabber_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Jabberwocky Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">jabber_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Simple_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the zoomer_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: the same for zoomer_tokenizer, trained on zoomer_training_str</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">zoomer_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">zoomer_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Zoomer Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">zoomer_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Simple_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the shakespeare_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: the same for shakes_tokenizer, trained on shakespeare_training_str (about 10 minutes)</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">shakes_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">shakes_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Shakespearean Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">shakes_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 </pre></div>
@@ -8316,11 +8360,8 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-03A:-Inspect-text-chunks">Task 03A: Inspect text chunks<a class="anchor-link" href="#Task-03A:-Inspect-text-chunks">¶</a></h3><p><img alt="A regex tokenizer splits the prompt into 9 chunks first (rug, space pug, space hug, ...; the space goes with the following word) and merges only inside chunks. Its first merges are ug, un, space p, space h, where plain BPE learned un-space and ug-space across word boundaries. &lt;|sos|&gt; and &lt;|eos|&gt; become 256 and 257. Task 03C encodings: Jabberwocky 30, zoomer 26, Shakespeare 29 tokens." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_03_regex_chunks.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>A <strong>regex</strong> tokenizer splits text into chunks before learning and applying BPE merges. Unlike the simple tokenizer, it cannot merge across chunk boundaries.</p>
-<p>Run the supplied pattern on <code>prompt</code>; you do not need to write or memorize the regex. Notice how leading spaces stay with the following words.</p>
-<p><strong>Sanity check:</strong> you should see nine chunks. Joining them in order should reconstruct the original prompt.</p>
-<p><strong>Grading (3.0 total for Task 03):</strong> complete chunk-based training and encoding (2.0); train and compare all three tokenizers (1.0).</p>
+<h3 id="Task-03A:-Inspect-text-chunks">Task 03A: Inspect text chunks<a class="anchor-link" href="#Task-03A:-Inspect-text-chunks">¶</a></h3><p><img alt="A regex tokenizer splits the prompt into 9 chunks first (rug, space pug, space hug, ...; the space goes with the following word) and merges only inside chunks. Its first merges are ug, un, space p, space h, where plain BPE learned un-space and ug-space across word boundaries. &lt;|sos|&gt; and &lt;|eos|&gt; become 256 and 257. Task 03C encodings: Jabberwocky 30, zoomer 26, Shakespeare 29 tokens." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_03_regex_chunks.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Run 03A, given: splits the prompt with GPT-4's regex into 9 chunks; the space stays at the front of the next word." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_g03a_chunks.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8368,11 +8409,7 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-03B:-Complete-the-regex-tokenizer">Task 03B: Complete the regex tokenizer<a class="anchor-link" href="#Task-03B:-Complete-the-regex-tokenizer">¶</a></h3><p>Complete the two marked sections in <code>Regex_Tokenizer</code>.</p>
-<p>In <code>train</code>, accumulate adjacent-pair counts across all chunks into the shared <code>pairs</code> counter. Count pairs within each chunk; do not count a pair spanning two chunks.</p>
-<p>In <code>encode</code>, convert each text chunk to UTF-8 bytes, call <code>_encode_chunk</code>, and append the resulting IDs to <code>tokens</code>. The supplied code handles the special-token markers used in this lab's prompt.</p>
-<p><strong>Sanity check:</strong> training should build one shared vocabulary while keeping merges inside chunk boundaries. The marked prompt in the next task should start with ID <code>256</code> and end with ID <code>257</code>.</p>
-<p><strong>LINES:</strong> about 2 in <code>train</code> and 4 in <code>encode</code></p>
+<h3 id="Task-03B:-Complete-the-regex-tokenizer">Task 03B: Complete the regex tokenizer<a class="anchor-link" href="#Task-03B:-Complete-the-regex-tokenizer">¶</a></h3><p><img alt="Task 03B, what you write: train, 1 self._count_pairs(chunk_ids, pairs) for each chunk. encode, 2 chunk_bytes = chunk.encode('utf-8'); 3 chunk_ids = self._encode_chunk(chunk_bytes); 4 tokens += chunk_ids. A pair never crosses a chunk boundary." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_03b_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8429,8 +8466,11 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_merges</span><span class="p">):</span>
             <span class="n">pairs</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
 
-            <span class="c1"># <span class="todo-keyword">TODO</span>: for each chunk, count the number of times every consecutive pair appears</span>
-            <span class="c1"># LINES: 2</span>
+            <span class="k">for</span> <span class="n">chunk_ids</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">:</span>                         <span class="c1"># one list of ids per chunk</span>
+                <span class="c1"># <span class="todo-keyword">TODO</span> 1: add this chunk's pairs to pairs: self._count_pairs(chunk_ids, pairs)</span>
+                <span class="c1">#   Counting chunk by chunk means a pair never spans two chunks.</span>
+                <span class="c1"># LINES: 1</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_count_pairs</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
             <span class="n">pair</span> <span class="o">=</span> <span class="n">pairs</span><span class="o">.</span><span class="n">most_common</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
@@ -8483,9 +8523,18 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">text_chunks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
 
-                <span class="c1"># <span class="todo-keyword">TODO</span>: encode each chunk of text and add the tokens to the list</span>
-                <span class="c1"># LINES: 4</span>
-                <span class="c1"># NOTE: You can use the _encode_chunk function above to help with this!</span>
+                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">text_chunks</span><span class="p">:</span>
+                    <span class="c1"># <span class="todo-keyword">TODO</span> 2: the chunk's UTF-8 bytes: chunk.encode("utf-8")</span>
+                    <span class="c1"># LINES: 1</span>
+                    <span class="n">chunk_bytes</span> <span class="o">=</span> <span class="kc">None</span>
+
+                    <span class="c1"># <span class="todo-keyword">TODO</span> 3: the chunk's token ids, from the _encode_chunk method above</span>
+                    <span class="c1"># LINES: 1</span>
+                    <span class="n">chunk_ids</span> <span class="o">=</span> <span class="kc">None</span>
+
+                    <span class="c1"># <span class="todo-keyword">TODO</span> 4: add chunk_ids to the end of tokens</span>
+                    <span class="c1"># LINES: 1</span>
+                    <span class="n">tokens</span> <span class="o">+=</span> <span class="p">[]</span>
 
         <span class="k">return</span> <span class="n">tokens</span>
 </pre></div>
@@ -8500,12 +8549,7 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Task-03C:-Compare-regex-tokenizers">Task 03C: Compare regex tokenizers<a class="anchor-link" href="#Task-03C:-Compare-regex-tokenizers">¶</a></h3><p>Create three separate <code>Regex_Tokenizer()</code> instances using the same variable names as Task 02. Train each on its corresponding dataset with a vocabulary size of <code>512</code>, then print its encoding of the supplied prompt.</p>
-<p>Keep the supplied <code>&lt;|sos|&gt;</code> and <code>&lt;|eos|&gt;</code> markers in the prompt.</p>
-<p>Compare with Task 02: which differences reflect training text, and which reflect regex boundaries?</p>
-<p><strong>Sanity check:</strong> all three sequences should begin with <code>256</code> and end with <code>257</code>. Decode each sequence to check that the marked prompt is preserved.</p>
-<p>The Shakespeare training run may again take roughly 10 minutes.</p>
-<p><strong>LINES:</strong> about 6</p>
+<h3 id="Task-03C:-Compare-regex-tokenizers">Task 03C: Compare regex tokenizers<a class="anchor-link" href="#Task-03C:-Compare-regex-tokenizers">¶</a></h3><p><img alt="Task 03C, what you write: Task 02B again with Regex_Tokenizer and the marked prompt. Every sequence starts with 256 and ends with 257." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_03c_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8524,21 +8568,25 @@ Shakespearean Tokenization of Prompt: [409, 103, 32, 112, 117, 103, 299, 117, 10
 <span class="n">zoomer_training_str</span> <span class="o">=</span> <span class="n">uts</span><span class="o">.</span><span class="n">get_file_as_string</span><span class="p">(</span><span class="s1">'Datasets/zoomer.txt'</span><span class="p">)</span>
 <span class="n">shakespeare_training_str</span> <span class="o">=</span> <span class="n">uts</span><span class="o">.</span><span class="n">get_file_as_string</span><span class="p">(</span><span class="s1">'Datasets/shakespeare.txt'</span><span class="p">)</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Regex_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the jabberwocky_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 1: make a Regex_Tokenizer() called jabber_tokenizer,</span>
+<span class="c1">#   then train it on jabberwocky_training_str with a vocab of 512: jabber_tokenizer.train(..., 512)</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">jabber_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">jabber_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Jabberwocky Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">jabber_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Regex_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the zoomer_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: the same for zoomer_tokenizer, trained on zoomer_training_str</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">zoomer_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">zoomer_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Zoomer Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">zoomer_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: Create a Regex_Tokenizer()</span>
-
-<span class="c1"># <span class="todo-keyword">TODO</span>: Train it on the shakespeare_training_str with a vocab of 512</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: the same for shakes_tokenizer, trained on shakespeare_training_str (about 10 minutes)</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">shakes_tokenizer</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">shakes_tokenizer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Shakespearean Tokenization of Prompt:'</span><span class="p">,</span> <span class="n">shakes_tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">))</span>
 </pre></div>
@@ -8569,14 +8617,8 @@ Shakespearean Tokenization of Prompt: [256, 425, 103, 292, 117, 103, 290, 117, 1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-04:-Look-Up-Embedding-Vectors-(2-pts.)">Task 04: Look Up Embedding Vectors (2 pts.)<a class="anchor-link" href="#Task-04:-Look-Up-Embedding-Vectors-(2-pts.)">¶</a></h2><p><img alt="From token IDs to vectors: token IDs &lt;29&gt; go through nn.Embedding with a table &lt;512, 8&gt; to vectors &lt;29, 8&gt;. The first eight Shakespeare IDs are 256 425 103 292 117 103 290 117; ID 425 selects row 425. Looking up a row equals multiplying a one-hot vector by the table. The rows start random; training moves them." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_04_embedding.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>A <strong>token ID</strong> identifies a vocabulary entry. An <strong>embedding layer</strong> uses that ID to select a vector that a neural network can process.</p>
-<p>Use the trained <code>shakes_tokenizer</code> from Task 03 to encode the marked prompt. Convert the IDs into a PyTorch <code>LongTensor</code>. Create an <code>nn.Embedding</code> table with one row per vocabulary entry and 8 values per row, then look up the vectors. Print the ID tensor's shape and the embedding tensor's shape.</p>
-<p>The table is <strong>randomly initialized</strong>; this exercise performs lookup without learning meaning. Language-model training would update these vectors along with other model parameters.</p>
-<p><strong>Sanity check:</strong> for <code>n</code> tokens, the ID tensor should have shape <code>(n,)</code> and the embedding tensor should have shape <code>(n, 8)</code>. Every ID must be a valid row index. The random vector values need not match anyone else's.</p>
-<p>Finally, answer the reflection below in 1–2 sentences.</p>
-<p><strong>Grading (2.0):</strong> token-ID tensor and embedding lookup (1.0); correct shapes (0.5); explanation (0.5).</p>
-<p><strong>LINES:</strong> about 7, plus 1–2 sentences</p>
+<h2 id="Task-04:-Look-Up-Embedding-Vectors-(2-pts.)">Task 04: Look Up Embedding Vectors (2 pts.)<a class="anchor-link" href="#Task-04:-Look-Up-Embedding-Vectors-(2-pts.)">¶</a></h2><p><img alt="From token IDs to vectors: token IDs &lt;29&gt; go through nn.Embedding with a table &lt;512, 8&gt; to vectors &lt;29, 8&gt;. The first eight Shakespeare IDs are 256 425 103 292 117 103 290 117; ID 425 selects row 425. Looking up a row equals multiplying a one-hot vector by the table. The rows start random; training moves them." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_04_embedding.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 04, what you write: 1 token_ids = torch.tensor(shakes_tokenizer.encode(prompt), dtype=torch.long); 2 vocab_size = len(shakes_tokenizer.vocab); 3 nn.Embedding(vocab_size, 8); 4 embedding_table(token_ids). Shapes (29,) and (29, 8)." src="https://10124.williamtheisen.com/static/labs/lab02/plates/plate_04_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8591,10 +8633,27 @@ Shakespearean Tokenization of Prompt: [256, 425, 103, 292, 117, 103, 290, 117, 1
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: encode prompt with shakes_tokenizer and make a LongTensor of token IDs.</span>
-<span class="c1"># <span class="todo-keyword">TODO</span>: compute the vocabulary size and create nn.Embedding(vocab_size, 8).</span>
-<span class="c1"># <span class="todo-keyword">TODO</span>: look up and print the ID and embedding shapes.</span>
-<span class="c1"># LINES: ~7</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 1: encode prompt with shakes_tokenizer (from Task 03), and turn the list of ids into a tensor:</span>
+<span class="c1">#   torch.tensor(&lt;the ids&gt;, dtype=torch.long)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">token_ids</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: the table needs one row per vocabulary entry: len(shakes_tokenizer.vocab)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">vocab_size</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">10124</span><span class="p">)</span>                      <span class="c1"># the same random table every run</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: a table with vocab_size rows of 8 numbers each: nn.Embedding(vocab_size, 8)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">embedding_table</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 4: look up the row for every id at once: embedding_table(token_ids)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">embedding_vectors</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"token IDs:"</span><span class="p">,</span> <span class="n">token_ids</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"embeddings:"</span><span class="p">,</span> <span class="n">embedding_vectors</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8608,8 +8667,8 @@ Shakespearean Tokenization of Prompt: [256, 425, 103, 292, 117, 103, 290, 117, 1
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Task-04:-Expected-Output-(0-pts.)">Task 04: Expected Output (0 pts.)<a class="anchor-link" href="#Task-04:-Expected-Output-(0-pts.)">¶</a></h3><p>For the 29-token Shakespeare reference sequence in Task 03C:</p>
-<div class="highlight"><pre><span></span>torch.Size([29])
-torch.Size([29, 8])
+<div class="highlight"><pre><span></span>token IDs: torch.Size([29])
+embeddings: torch.Size([29, 8])
 </pre></div>
 <p>Your first dimension must equal the number of IDs your tokenizer produced; the embedding dimension must be <code>8</code>. The vector values are random and need not match a reference.</p>
 </div>
