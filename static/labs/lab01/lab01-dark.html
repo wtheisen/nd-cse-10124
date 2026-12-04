@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>lab01_fa26</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>stu1_final</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7907,16 +7907,16 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p>Run this cell first. It imports the libraries, fixes the random seeds, enables deterministic PyTorch operations, and downloads MNIST into the Colab runtime. The first download may take a minute. You should see <code>60000 training images</code> and <code>10000 test images</code>. This lab intentionally uses the CPU so that a fresh top-to-bottom run produces the same reference values for everyone.</p>
+<h2 id="Task-00:-Setup-(0-pts.)">Task 00: Setup (0 pts.)<a class="anchor-link" href="#Task-00:-Setup-(0-pts.)">¶</a></h2><p><img alt="Task 00, nothing to write: run one cell. It seeds everything and uses the CPU so results match, sets BATCH_SIZE 128, LEARNING_RATE 0.001 and EPOCHS 3, and downloads MNIST: 60000 training and 10000 test images." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_00d_setup.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=RakTwT0Yd6np">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=RakTwT0Yd6np">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
@@ -7954,6 +7954,43 @@ a.anchor-link {
 </div>
 </div>
 </div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Using: cpu
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>100%|██████████| 9.91M/9.91M [00:00&lt;00:00, 63.1MB/s]
+100%|██████████| 28.9k/28.9k [00:00&lt;00:00, 1.75MB/s]
+100%|██████████| 1.65M/1.65M [00:00&lt;00:00, 14.7MB/s]
+100%|██████████| 4.54k/4.54k [00:00&lt;00:00, 7.45MB/s]</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>60000 training images
+10000 test images
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
+<pre>
+</pre>
+</div>
+</div>
+</div>
+</div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=lab01-expected-00">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7976,12 +8013,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-01:-Load-and-Inspect-Numerical-Data-(1-pt.)">Task 01: Load and Inspect Numerical Data (1 pt.)<a class="anchor-link" href="#Task-01:-Load-and-Inspect-Numerical-Data-(1-pt.)">¶</a></h2><p><img alt="One MNIST image is 784 numbers: the first training image, a handwritten 5, is a 28 x 28 grid of pixel intensities. A 5 x 5 patch shown in numbers: raw values 0 to 255, divided by 255 by ToTensor to 0.0 to 1.0. image.shape is torch.Size([1, 28, 28]), label 5, range 0.0 to 1.0. Only 166 of the 784 pixels are not 0." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_01_one_image.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Connect this to Homework 01: one image is one data point, its 784 pixel intensities are <strong>features</strong>, and the digit class is the <strong>target</strong>. The supplied digit for a particular image is its <strong>label</strong>. <code>ToTensor()</code> has already scaled the raw pixel intensities to the range <code>[0, 1]</code>.</p>
-<p>Get the first <code>(image, label)</code> pair from <code>train_data</code>. Store them in variables named <code>image</code> and <code>label</code>. Print the image shape, label, minimum pixel value, and maximum pixel value. Then display the image in grayscale with its label as the title.</p>
-<p><strong>Sanity check:</strong> the image shape should be <code>torch.Size([1, 28, 28])</code>, the first label should be <code>5</code>, and the pixel values should fall between <code>0.0</code> and <code>1.0</code>.</p>
-<p><strong>Grading (1.0):</strong> retrieve and inspect the example (0.5); display it correctly (0.5).</p>
-<p><strong>LINES:</strong> about 6</p>
+<h2 id="Task-01:-Load-and-Inspect-Numerical-Data-(1-pt.)">Task 01: Load and Inspect Numerical Data (1 pt.)<a class="anchor-link" href="#Task-01:-Load-and-Inspect-Numerical-Data-(1-pt.)">¶</a></h2><p><img alt="One MNIST image is 784 numbers: the first training image, a handwritten 5, is a 28 x 28 grid of pixel intensities. A 5 x 5 patch shown in numbers: raw values 0 to 255, divided by 255 by ToTensor to 0.0 to 1.0. image.shape is torch.Size([1, 28, 28]), label 5, range 0.0 to 1.0. Only 166 of the 784 pixels are not 0." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_01_one_image.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Two small conversions: image.squeeze(0) turns (1, 28, 28) into the (28, 28) grid imshow wants; .item() turns a one-number tensor like tensor(1.) into the Python number 1.0." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_c01_conversions.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 01, what you write: 1 image, label = train_data[0]; 2 print image.shape, label, image.min().item(), image.max().item(); 3 plt.imshow(image.squeeze(0), cmap='gray') and plt.title(f'Label: {label}'). Check: (1, 28, 28), label 5, range 0.0 to 1.0." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_01_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -7993,10 +8027,23 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span>: get the first image and label.</span>
-<span class="c1"># <span class="todo-keyword">TODO</span>: print its shape, label, minimum, and maximum.</span>
-<span class="c1"># <span class="todo-keyword">TODO</span>: display the 28 x 28 image in grayscale with the label as its title.</span>
-<span class="c1"># LINES: ~6</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span> 1: the first (image, label) pair in train_data: train_data[0]</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">image</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: print the shape, the label, and the smallest and largest pixel values:</span>
+<span class="c1">#   image.shape, label, image.min().item(), image.max().item()</span>
+<span class="c1"># LINES: 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shape:"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"label:"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pixel range:"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: draw the image in grayscale with its label as the title.</span>
+<span class="c1">#   imshow wants a 28 x 28 grid, so drop the channel first: image.squeeze(0)</span>
+<span class="c1"># LINES: 2</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>                   <span class="c1"># hide the tick marks</span>
 </pre></div>
 </div>
 </div>
@@ -8024,11 +8071,8 @@ pixel range: 0.0 to 1.0
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-02:-Prepare-Tensors-and-Data-Loaders-(2-pts.)">Task 02: Prepare Tensors and Data Loaders (2 pts.)<a class="anchor-link" href="#Task-02:-Prepare-Tensors-and-Data-Loaders-(2-pts.)">¶</a></h2><p><img alt="A DataLoader serves the 60,000 training images in shuffled batches of 128: 60,000 / 128 = 468.75, so 469 batches per epoch, the last holding 96. X_batch is &lt;128, 1, 28, 28&gt; (batch, channel, height, width) and y_batch &lt;128&gt;. Shuffle the training data, not the test data." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_02_batches.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Create <code>train_loader</code> and <code>test_loader</code> using <code>BATCH_SIZE</code>. Shuffle the training data so the model does not see examples in the same order every <strong>epoch</strong>; do not shuffle the test data. Pull one <strong>batch</strong> from the training loader into variables named <code>X_batch</code> and <code>y_batch</code>, then print both shapes.</p>
-<p><strong>Sanity check:</strong> the image batch should have shape <code>torch.Size([128, 1, 28, 28])</code>; the label batch should have shape <code>torch.Size([128])</code>.</p>
-<p><strong>Grading (2.0):</strong> configure both data loaders correctly (1.0); retrieve and inspect one batch (1.0).</p>
-<p><strong>LINES:</strong> about 5</p>
+<h2 id="Task-02:-Prepare-Tensors-and-Data-Loaders-(2-pts.)">Task 02: Prepare Tensors and Data Loaders (2 pts.)<a class="anchor-link" href="#Task-02:-Prepare-Tensors-and-Data-Loaders-(2-pts.)">¶</a></h2><p><img alt="A DataLoader serves the 60,000 training images in shuffled batches of 128: 60,000 / 128 = 468.75, so 469 batches per epoch, the last holding 96. X_batch is &lt;128, 1, 28, 28&gt; (batch, channel, height, width) and y_batch &lt;128&gt;. Shuffle the training data, not the test data." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_02_batches.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 02, what you write: 1 train_loader = DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True); 2 test_loader the same with shuffle=False; 3 print X_batch.shape and y_batch.shape. Check: (128, 1, 28, 28) and (128)." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_02_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8040,14 +8084,21 @@ pixel range: 0.0 to 1.0
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span>: create train_loader and test_loader using BATCH_SIZE.</span>
-<span class="c1"># <span class="todo-keyword">TODO</span>: shuffle only the training data.</span>
-<span class="c1"># LINES: 2</span>
+<div class="highlight hl-python"><pre><span></span><span class="c1"># <span class="todo-keyword">TODO</span> 1: a DataLoader over train_data, in batches of BATCH_SIZE, shuffled:</span>
+<span class="c1">#   DataLoader(train_data, batch_size=BATCH_SIZE, shuffle=True)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">train_loader</span> <span class="o">=</span> <span class="kc">None</span>
 
-<span class="n">x_batch</span><span class="p">,</span> <span class="n">y_batch</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">train_loader</span><span class="p">))</span>
+<span class="c1"># <span class="todo-keyword">TODO</span> 2: the same for test_data, but not shuffled (shuffle=False)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">test_loader</span> <span class="o">=</span> <span class="kc">None</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: print the image-batch and label-batch shapes.</span>
+<span class="n">X_batch</span><span class="p">,</span> <span class="n">y_batch</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">train_loader</span><span class="p">))</span>      <span class="c1"># one batch from the training loader</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: print the shapes of X_batch and y_batch</span>
 <span class="c1"># LINES: 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"images:"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"labels:"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8074,18 +8125,8 @@ labels: torch.Size([128])
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-03:-Define-a-Neural-Network-(3-pts.)">Task 03: Define a Neural Network (3 pts.)<a class="anchor-link" href="#Task-03:-Define-a-Neural-Network-(3-pts.)">¶</a></h2><p><img alt="MNISTClassifier: X (B, 1, 28, 28) to Flatten (B, 784) to Linear 784 to 128 to ReLU (B, 128) to Linear 128 to 10 to logits (B, 10). h = ReLU(x Omega1^T + b1), z = h Omega2^T + b2. Parameters: 100,480 + 1,290 = 101,770. No softmax at the end: CrossEntropyLoss applies it to the raw logits." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_03-1_network.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Define <code>MNISTClassifier</code> with this exact path:</p>
-<ol>
-<li>Flatten each image from <code>1 × 28 × 28</code> into 784 numbers.</li>
-<li>Apply a linear layer from 784 inputs to 128 hidden values.</li>
-<li>Apply ReLU.</li>
-<li>Apply a linear layer from 128 hidden values to 10 <strong>logits</strong>.</li>
-</ol>
-<p>Store the layers in <code>self.network</code>, implement <code>forward</code>, and instantiate the classifier as <code>model</code> on <code>device</code>. Do <strong>not</strong> add a softmax layer: <code>CrossEntropyLoss</code> expects raw <strong>logits</strong>.</p>
-<p><strong>Sanity check:</strong> passing <code>X_batch</code> through the model should produce shape <code>torch.Size([128, 10])</code>.</p>
-<p><strong>Grading (3.0):</strong> correct architecture (2.0); working <code>forward</code> method, device placement, and output shape (1.0).</p>
-<p><strong>LINES:</strong> about 10</p>
+<h2 id="Task-03:-Define-a-Neural-Network-(3-pts.)">Task 03: Define a Neural Network (3 pts.)<a class="anchor-link" href="#Task-03:-Define-a-Neural-Network-(3-pts.)">¶</a></h2><p><img alt="MNISTClassifier: X (B, 1, 28, 28) to Flatten (B, 784) to Linear 784 to 128 to ReLU (B, 128) to Linear 128 to 10 to logits (B, 10). h = ReLU(x Omega1^T + b1), z = h Omega2^T + b2. Parameters: 100,480 + 1,290 = 101,770. No softmax at the end: CrossEntropyLoss applies it to the raw logits." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_03-1_network.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 03, what you write: 1 self.network = nn.Sequential(nn.Flatten(), nn.Linear(28 * 28, 128), nn.ReLU(), nn.Linear(128, 10)); 2 return self.network(x); 3 model = MNISTClassifier().to(device); 4 print the output shape on X_batch. No softmax. Check: (128, 10)." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_03_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8097,20 +8138,28 @@ labels: torch.Size([128])
 <div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-python"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">MNISTClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<div class="highlight hl-python"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MNISTClassifier</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: store a Flatten -&gt; Linear(784,128) -&gt; ReLU -&gt; Linear(128,10) network.</span>
-        <span class="c1"># LINES: ~3</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: the four layers in order, inside nn.Sequential(...):</span>
+        <span class="c1">#   nn.Flatten(), nn.Linear(28 * 28, 128), nn.ReLU(), nn.Linear(128, 10)</span>
+        <span class="c1"># LINES: 6</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">network</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: return the network output.</span>
-        <span class="c1"># LINES: ~4</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: run x through self.network and return the logits</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: instantiate MNISTClassifier as model on device and print one output shape.</span>
-<span class="c1"># LINES: ~2</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 3: make an MNISTClassifier and move it to device: MNISTClassifier().to(device)</span>
+<span class="c1"># LINES: 1</span>
+<span class="n">model</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 4: print the shape of the model's output on X_batch: model(X_batch.to(device)).shape</span>
+<span class="c1"># LINES: 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8136,11 +8185,8 @@ labels: torch.Size([128])
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-04:-Train-the-Model-(2-pts.)">Task 04: Train the Model (2 pts.)<a class="anchor-link" href="#Task-04:-Train-the-Model-(2-pts.)">¶</a></h2><p><img alt="One training step in five lines: optimizer.zero_grad(), logits = model(X), loss = loss_fn(logits, y), loss.backward(), optimizer.step(). Cross-entropy loss is -log softmax(z)_y. The first training image (label 5): untrained, every logit near 0 and loss 2.09, near log 10 = 2.30; after 3 epochs the logit for 5 is 9.62, p(5) = 0.978, loss 0.022. Expected mean loss per epoch 0.4138, 0.1901, 0.1381. Adam with learning rate 0.001." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_04-1_training_step.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Use <strong>cross-entropy loss</strong> and the Adam <strong>optimizer</strong> with <code>LEARNING_RATE</code>. Train for <code>EPOCHS</code> <strong>epochs</strong>. For each <strong>batch</strong>: move data to <code>device</code>, clear old <strong>gradients</strong>, compute <strong>logits</strong> and <strong>loss</strong>, run <strong>backpropagation</strong>, update the <strong>parameters</strong>, and add the scalar batch loss to <code>total_loss</code>.</p>
-<p><strong>Sanity check:</strong> the code should print one mean <strong>loss</strong> per <strong>epoch</strong>, and the <strong>loss</strong> should generally decrease. Exact values will vary.</p>
-<p><strong>Grading (2.0):</strong> complete the training steps correctly (1.5); accumulate and report mean loss (0.5).</p>
-<p><strong>LINES:</strong> about 16</p>
+<h2 id="Task-04:-Train-the-Model-(2-pts.)">Task 04: Train the Model (2 pts.)<a class="anchor-link" href="#Task-04:-Train-the-Model-(2-pts.)">¶</a></h2><p><img alt="One training step in five lines: optimizer.zero_grad(), logits = model(X), loss = loss_fn(logits, y), loss.backward(), optimizer.step(). Cross-entropy loss is -log softmax(z)_y. The first training image (label 5): untrained, every logit near 0 and loss 2.09, near log 10 = 2.30; after 3 epochs the logit for 5 is 9.62, p(5) = 0.978, loss 0.022. Expected mean loss per epoch 0.4138, 0.1901, 0.1381. Adam with learning rate 0.001." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_04-1_training_step.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 04, what you write: 1 move X and y to device; 2 the five-line step, each line with a comment saying what it does: optimizer.zero_grad(), logits = model(X), loss = loss_fn(logits, y), loss.backward(), optimizer.step(); 3 total_loss += loss.item(). Check: 0.4138, 0.1901, 0.1381." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_04_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
 </div>
 </div>
 </div>
@@ -8159,10 +8205,21 @@ labels: torch.Size([128])
     <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
     <span class="n">total_loss</span> <span class="o">=</span> <span class="mf">0.0</span>
     <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: move X and y to device.</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: clear gradients, compute logits and loss, backpropagate, and update.</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: add this batch's loss to total_loss.</span>
-        <span class="c1"># LINES: ~8</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: move X and y to device: X.to(device), y.to(device)</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: one training step, five lines: replace each starter with the line its comment describes.</span>
+        <span class="c1"># LINES: 5</span>
+        <span class="o">...</span>                             <span class="c1"># clear the gradients left from the last batch: optimizer.zero_grad()</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="kc">None</span>                   <span class="c1"># the logits for this batch: model(X)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="kc">None</span>                     <span class="c1"># the loss: loss_fn(logits, y)</span>
+        <span class="o">...</span>                             <span class="c1"># backpropagation, a gradient for every parameter: loss.backward()</span>
+        <span class="o">...</span>                             <span class="c1"># update the parameters with those gradients: optimizer.step()</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: add this batch's loss, as a plain number, to total_loss: loss.item()</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">total_loss</span> <span class="o">+=</span> <span class="mi">0</span>
 
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">: loss = </span><span class="si">{</span><span class="n">total_loss</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">train_loader</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
@@ -8191,12 +8248,10 @@ epoch 3: loss = 0.1381
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Task-05:-Evaluate-and-Interpret-Predictions-(2-pts.)">Task 05: Evaluate and Interpret Predictions (2 pts.)<a class="anchor-link" href="#Task-05:-Evaluate-and-Interpret-Predictions-(2-pts.)">¶</a></h2><p><img alt="Evaluation: model.eval(), torch.no_grad(), predicted digit = argmax of the logits, count correct over the 10,000 test images. The first eight test images are predicted 7 2 1 0 4 1 4 9, all correct. Expected test accuracy 96.13%. High training accuracy with low test accuracy would mean memorizing instead of generalizing." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_05-1_evaluate.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
-<p>Switch the model to evaluation mode. Inside <code>torch.no_grad()</code>, count correct predictions across the complete <strong>test set</strong>. Store the final fraction in a variable named <code>accuracy</code> and print it as a percentage. Then display the first 8 test images with predicted and true <strong>labels</strong>.</p>
-<p><strong>Sanity check:</strong> <code>total</code> should equal <code>10000</code>, and a correctly trained model should normally exceed 95% test accuracy. If yours does not, check Tasks 03 and 04 before submitting.</p>
-<p>Finally, answer the reflection in the Markdown cell below. Your response should use the idea of <strong>generalization</strong> and distinguish learning a pattern from memorizing examples.</p>
-<p><strong>Grading (2.0):</strong> complete test-set evaluation (1.0); prediction visualization (0.5); reflection (0.5).</p>
-<p><strong>LINES:</strong> about 18, plus 2–3 sentences</p>
+<h2 id="Task-05:-Evaluate-and-Interpret-Predictions-(2-pts.)">Task 05: Evaluate and Interpret Predictions (2 pts.)<a class="anchor-link" href="#Task-05:-Evaluate-and-Interpret-Predictions-(2-pts.)">¶</a></h2><p><img alt="Evaluation: model.eval(), torch.no_grad(), predicted digit = argmax of the logits, count correct over the 10,000 test images. The first eight test images are predicted 7 2 1 0 4 1 4 9, all correct. Expected test accuracy 96.13%. High training accuracy with low test accuracy would mean memorizing instead of generalizing." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_05-1_evaluate.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="From logits to a prediction: the predicted digit is the largest logit. Test image 0: 8.97 for 7, correct. Test image 8, a 5: 3.24 for 6 beats 1.81 for 5, one of 387 misses. For a batch, argmax(dim=1) gives one prediction per row and (predictions == y).sum() counts the correct ones." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_c05_argmax.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/>
+<img alt="Task 05, what you write: 1 logits = model(X.to(device)); 2 predictions = logits.argmax(dim=1).cpu(); 3 correct += (predictions == y).sum().item(); 4 total += len(y); 5 predictions for the first test batch; 6 draw image i with title p= / y=. Check: test accuracy 96.13%." src="https://10124.williamtheisen.com/static/labs/lab01/plates/plate_05_task.png" style="display: block; max-width: 900px; width: 100%; height: auto; margin: 0 auto 12px;"/></p>
+<p>Answer the reflection in the Markdown cell after the Expected Output: use the idea of <strong>generalization</strong>, and tell learning a pattern apart from memorizing examples.</p>
 </div>
 </div>
 </div>
@@ -8213,14 +8268,44 @@ epoch 3: loss = 0.1381
 <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="k">for</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">test_loader</span><span class="p">:</span>
-        <span class="c1"># <span class="todo-keyword">TODO</span>: compute predictions and update correct and total.</span>
-        <span class="c1"># LINES: ~5</span>
+        <span class="c1"># <span class="todo-keyword">TODO</span> 1: the logits for this batch: model(X.to(device))</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 2: each image's predicted digit is the class with the largest logit:</span>
+        <span class="c1">#   logits.argmax(dim=1).cpu()</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">predictions</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 3: add the number of correct predictions: (predictions == y).sum().item()</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">correct</span> <span class="o">+=</span> <span class="mi">0</span>
+
+        <span class="c1"># <span class="todo-keyword">TODO</span> 4: add the number of images in this batch: len(y)</span>
+        <span class="c1"># LINES: 1</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="mi">0</span>
 
 <span class="n">accuracy</span> <span class="o">=</span> <span class="n">correct</span> <span class="o">/</span> <span class="n">total</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"test accuracy: </span><span class="si">{</span><span class="n">accuracy</span><span class="si">:</span><span class="s2">.2%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-<span class="c1"># <span class="todo-keyword">TODO</span>: display the first 8 test images with predicted and true labels.</span>
-<span class="c1"># LINES: ~10</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">test_loader</span><span class="p">))</span>                   <span class="c1"># the first test batch; we show its first 8</span>
+
+<span class="c1"># <span class="todo-keyword">TODO</span> 5: predictions for this batch, like TODOs 1 and 2 in one line:</span>
+<span class="c1">#   model(X.to(device)).argmax(dim=1).cpu()</span>
+<span class="c1"># LINES: 2</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">predictions</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># a row of 8 small plots</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">axes</span><span class="p">):</span>
+    <span class="c1"># <span class="todo-keyword">TODO</span> 6: draw image i in grayscale (X[i].squeeze(0)), titled with its prediction and label:</span>
+    <span class="c1">#   f"p={predictions[i].item()} / y={y[i].item()}"</span>
+    <span class="c1"># LINES: 2</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </div>
