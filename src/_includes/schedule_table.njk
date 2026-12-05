@@ -162,20 +162,12 @@
                                     {% endif %}
                                 {% endif %}
                             {% endfor %}
-                            {% if 'Practice Packet 01' in day.assignments %}
-                                <a href="https://docs.google.com/presentation/d/1mIbmsca6cB9Cs9dioUDAB7seQqGs3SRjM5R_7dGNzKU/edit" class="label label-workbook">Unit 01 Workbook</a>
-                            {% endif %}
-                            {% if 'Practice Packet 02' in day.assignments %}
-                                {# the workbook PDFs: the Resources sheet's "Workbook 02" and "Workbook 02 (Black & White)" rows #}
-                                {% set workbook_02 = resources | findAssignmentResource('Workbook 02', '') %}
-                                {% set workbook_02_bw = resources | findAssignmentResource('Workbook 02 (Black & White)', '') %}
-                                {% if workbook_02 and workbook_02.link %}
-                                    <a href="{{ workbook_02.link }}" class="label label-workbook">Unit 02 Workbook</a>
+                            {# each unit's workbook page (src/workbook.njk, src/_data/workbooks.js) beside its practice packet #}
+                            {% for wb in workbooks %}
+                                {% if ('Practice Packet ' + wb.number) in day.assignments %}
+                                    <a href="{{ wb.slug }}.html" class="label label-workbook">Unit {{ wb.number }} Workbook</a>
                                 {% endif %}
-                                {% if workbook_02_bw and workbook_02_bw.link %}
-                                    <a href="{{ workbook_02_bw.link }}" class="label label-workbook">Unit 02 Workbook (Black &amp; White)</a>
-                                {% endif %}
-                            {% endif %}
+                            {% endfor %}
                             {% endif %}
                             </td>
                         </tr>

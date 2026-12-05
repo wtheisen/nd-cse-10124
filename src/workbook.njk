@@ -1,0 +1,44 @@
+---
+pagination:
+  data: workbooks
+  size: 1
+  alias: workbook
+permalink: "{{ workbook.slug }}.html"
+layout: base.njk
+eleventyComputed:
+  title: "{{ workbook.title }}"
+icon: fa-file-text-o
+navigation:
+  - name: "Home"
+    link: "index.html#schedule"
+    icon: "fa-calendar"
+---
+<p class="lead">Review the lecture slides and work through the Practice Packet {{ workbook.number }} questions for Exam {{ workbook.number }} in the workbook below.</p>
+<p><strong>Exam date:</strong> {{ workbook.date }}.</p>
+
+<h2>Workbook</h2>
+{% if workbook.link %}
+<div class="alert alert-success">
+  {% if workbook.copyLink %}<a href="{{ workbook.copyLink }}">Make a copy of {{ workbook.title }}</a>{% else %}<a href="{{ workbook.link }}">Open {{ workbook.title }}</a>{% endif %}
+  {% if workbook.pdfLink %} &middot; <a href="{{ workbook.pdfLink }}">Download a PDF to print</a>{% endif %}
+  {% if workbook.monoLink %} &middot; <a href="{{ workbook.monoLink }}">Open the black-and-white version</a>{% endif %}
+</div>
+{% if workbook.monoLink %}<p>Printing on a black-and-white printer? The <a href="{{ workbook.monoLink }}">black-and-white version</a> has the same pages with the colours replaced by outlines, dashes and underlines, so nothing is lost in gray.</p>{% endif %}
+{% if workbook.isSlides %}
+<p>Make your own copy to type into, or download the PDF to print or annotate on a tablet.</p>
+{% else %}
+<p>The workbook is letter-sized: print it, or annotate the PDF on a tablet. Each chapter has the lecture slides, with the practice packet questions next to the topics they test and room to write your answers.</p>
+{% endif %}
+{% else %}
+<p class="text-muted">The workbook has not been posted yet.</p>
+{% endif %}
+
+{% if workbook.previewLink %}
+<h2>Preview</h2>
+<p>Browse the workbook below, or <a href="{{ workbook.link }}" target="_blank" rel="noopener">open the original in a new tab</a>.</p>
+<div class="embed-responsive" style="padding-bottom: {% if workbook.isSlides %}75%{% else %}129.4%{% endif %};">
+  <iframe class="embed-responsive-item course-embed" width="100%" height="1100" src="{{ workbook.previewLink }}" title="{{ workbook.title }} preview" loading="lazy" allowfullscreen></iframe>
+</div>
+{% endif %}
+
+<p>{% if workbook.practiceLink %}<a href="{{ workbook.practiceLink }}">Practice Packet {{ workbook.number }}</a> &middot; {% endif %}<a href="index.html#schedule">Back to the course schedule</a></p>
