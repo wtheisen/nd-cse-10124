@@ -14,6 +14,8 @@ npm run build     # Build to docs/
 
 Push to `main` triggers GitHub Actions to build and deploy to GitHub Pages.
 
+**Sheet edits publish themselves.** Every 10 minutes the workflow fetches the published sheets and the lecture-image manifest (from `wtheisen/nd-cse-10124-lectures`) and fingerprints them; if they differ from what was last deployed, it rebuilds and deploys, otherwise it stops after a few seconds. Expect a sheet edit or a new slide render on the site within about 10-15 minutes. Nothing needs installing and no token is involved. The Apps Script in `apps-script/` still works as an immediate publish, but the site no longer depends on it.
+
 ## Themed notebook previews
 
 Notebook previews are exported with `nbconvert`, then post-processed into light
