@@ -12,8 +12,12 @@ on:
         required: false
         default: manual
   schedule:
-    - cron: '17 */6 * * *'  # Low-frequency, off-peak fallback rebuild
-    - cron: '50 16 * * *'   # 11:50 Indianapolis (EST): after the daily 11:10 lecture-image render, so new slides are mirrored
+    # Sheet publisher: every 10 minutes, fetch the published sheets and the lecture-image manifest
+    # and rebuild only if they changed. Needs no token or Apps Script; sheet edits reach the site
+    # within about 10-15 minutes (Google's published CSVs can lag a few minutes, and GitHub may
+    # start scheduled runs late). New slide renders are picked up the same way, through the
+    # manifest's per-deck presentation_last_updated.
+    - cron: '5-59/10 * * * *'
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -21,35 +25,69 @@ permissions:
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment
+# One deployment at a time; queue rather than cancel, so a scheduled check never cancels a deploy in progress
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      sheets_hash: ${{ steps.sheets.outputs.hash }}
+      deploy: ${{ steps.mark.outputs.deploy }}
     steps:
       - uses: actions/checkout@v7
 
+      # The fingerprint covers everything the site pulls in at build time: the published sheets
+      # and the lecture-image manifest from nd-cse-10124-lectures.
+      - name: Fingerprint the published sheets and lecture images
+        id: sheets
+        run: |
+          hash=$({
+            jq -r '.csv_urls[]' config.json | while read -r url; do
+              curl -fsSL --retry 3 --retry-delay 5 "$url" || echo "FETCH-FAILED $url"
+            done
+            curl -fsSL --retry 3 --retry-delay 5 \
+              https://wtheisen.github.io/nd-cse-10124-lectures/Lecture_Images/manifest.json \
+              || echo "FETCH-FAILED lecture image manifest"
+          } | sha256sum | cut -c1-16)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+          echo "Fingerprint: $hash"
+
+      # A scheduled run whose inputs match the last deployed fingerprint has nothing to publish.
+      - name: Check whether these sheets were already deployed
+        id: seen
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: .sheets-deployed
+          key: sheets-deployed-${{ steps.sheets.outputs.hash }}
+          lookup-only: true
+
       - name: Setup Node.js
+        if: steps.seen.outputs.cache-hit != 'true'
         uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
+        if: steps.seen.outputs.cache-hit != 'true'
         run: npm ci
 
       - name: Build site with 11ty
+        if: steps.seen.outputs.cache-hit != 'true'
         run: npm run build
 
       # Slide images are rendered and published by wtheisen/nd-cse-10124-lectures; serve a
       # copy at /Lecture_Images/ so notebooks can embed https://10124.williamtheisen.com/Lecture_Images/...
       - name: Mirror lecture slide images
+        if: steps.seen.outputs.cache-hit != 'true'
         run: python3 scripts/mirror_lecture_images.py docs/Lecture_Images
 
       - name: Verify build output
+        if: steps.seen.outputs.cache-hit != 'true'
         run: |
           set -eu
           for page in index.html homework_01.html homework_02.html lab_01.html; do
@@ -97,19 +135,35 @@ jobs:
           echo "Build verification passed"
 
       - name: Upload artifact
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: steps.seen.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs
 
+      - name: Mark for deploy
+        id: mark
+        if: steps.seen.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: echo "deploy=true" >> "$GITHUB_OUTPUT"
+
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: build
+    # Runs only when build uploaded a new site (always for pushes and manual runs; for scheduled
+    # checks, only when the sheets or lecture images changed)
+    if: needs.build.outputs.deploy == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Remember the deployed sheets
+        run: echo "${{ needs.build.outputs.sheets_hash }}" > .sheets-deployed
+
+      - name: Save deployed fingerprint
+        uses: actions/cache/save@v4
+        with:
+          path: .sheets-deployed
+          key: sheets-deployed-${{ needs.build.outputs.sheets_hash }}
