@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="706" viewBox="0 0 360 706" font-family="Arial, Helvetica, sans-serif" class="teaser-svg" role="img" aria-label="Transformer architecture: a prompt is tokenized, embedded and given positional encodings, passes through 96 transformer blocks, and comes out as a response">
+<style>
+.teaser-svg text { font-size: 13px; }
+.teaser-svg .ink { fill: #000; }
+.teaser-svg .wire { fill: none; stroke: #000; stroke-width: 1.6; }
+.teaser-svg .plus { fill: #fff; stroke: #000; stroke-width: 1.4; }
+.teaser-svg .box { stroke-width: 1.2; }
+.teaser-svg .panel { stroke-width: 1.2; stroke-dasharray: 6 4; }
+html[data-theme="gruvbox-dark"] .teaser-svg .ink { fill: #ebdbb2; }
+html[data-theme="gruvbox-dark"] .teaser-svg .wire { stroke: #ebdbb2; }
+html[data-theme="gruvbox-dark"] .teaser-svg .plus { fill: #282828; stroke: #ebdbb2; }
+.teaser-svg .box.red { fill: #F4CCCC; stroke: #E06666; }
+.teaser-svg .panel.red { fill: #F9E3E3; stroke: #E06666; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.red { fill: #754242; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.red { fill: #423131; }
+.teaser-svg .box.gold { fill: #FFF2CC; stroke: #DCB439; }
+.teaser-svg .panel.gold { fill: #FFF8E3; stroke: #DCB439; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.gold { fill: #74632F; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.gold { fill: #413C2A; }
+.teaser-svg .box.green { fill: #D9EAD3; stroke: #93C47D; }
+.teaser-svg .panel.green { fill: #EAF3E7; stroke: #93C47D; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.green { fill: #556A4C; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.green { fill: #373E34; }
+.teaser-svg .box.blue { fill: #C9DAF8; stroke: #6D9EEB; }
+.teaser-svg .panel.blue { fill: #E1EBFB; stroke: #6D9EEB; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.blue { fill: #455A7A; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.blue { fill: #323943; }
+.teaser-svg .box.purple { fill: #D9D2E9; stroke: #8E7CC3; }
+.teaser-svg .panel.purple { fill: #EAE6F3; stroke: #8E7CC3; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.purple { fill: #534B69; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.purple { fill: #36343E; }
+.teaser-svg .box.navy { fill: #D3DCE8; stroke: #5B7393; }
+.teaser-svg .panel.navy { fill: #E7ECF2; stroke: #5B7393; }
+html[data-theme="gruvbox-dark"] .teaser-svg .box.navy { fill: #3D4855; }
+html[data-theme="gruvbox-dark"] .teaser-svg .panel.navy { fill: #2F3237; }
+</style>
+<rect class="panel green" x="20" y="10" width="320" height="96" rx="10"/>
+<rect class="panel gold" x="62" y="122" width="236" height="370" rx="10"/>
+<rect class="panel blue" x="20" y="508" width="320" height="188" rx="10"/>
+<path class="wire" d="M180,660 V60"/>
+<rect class="box green" x="24.0" y="22" width="312.0" height="60" rx="5"/>
+<text class="ink" x="34.0" y="41.5" text-anchor="start">Response: “Certainly, as a large language</text>
+<text class="ink" x="34.0" y="56.5" text-anchor="start">model I’d be happy to help you cheat on</text>
+<text class="ink" x="34.0" y="71.5" text-anchor="start">your homework assignment”</text>
+<circle class="plus" cx="180" cy="146" r="9"/>
+<path class="wire" d="M175,146 H185 M180,141 V151"/>
+<rect class="box gold" x="144.5" y="166" width="71.0" height="22" rx="5"/>
+<text class="ink" x="180.0" y="181.5" text-anchor="middle">Dropout</text>
+<rect class="box purple" x="115.0" y="198" width="130.0" height="45" rx="5"/>
+<text class="ink" x="180.0" y="217.5" text-anchor="middle">Multi-Layer</text>
+<text class="ink" x="180.0" y="232.5" text-anchor="middle">Perceptron</text>
+<rect class="box green" x="121.0" y="256" width="118.0" height="45" rx="5"/>
+<text class="ink" x="180.0" y="275.5" text-anchor="middle">Layer</text>
+<text class="ink" x="180.0" y="290.5" text-anchor="middle">Normalization</text>
+<circle class="plus" cx="180" cy="318" r="9"/>
+<path class="wire" d="M175,318 H185 M180,313 V323"/>
+<rect class="box gold" x="144.5" y="338" width="71.0" height="22" rx="5"/>
+<text class="ink" x="180.0" y="353.5" text-anchor="middle">Dropout</text>
+<rect class="box red" x="115.0" y="370" width="130.0" height="45" rx="5"/>
+<text class="ink" x="180.0" y="389.5" text-anchor="middle">Multi-Head</text>
+<text class="ink" x="180.0" y="404.5" text-anchor="middle">Masked Attention</text>
+<rect class="box green" x="121.0" y="428" width="118.0" height="45" rx="5"/>
+<text class="ink" x="180.0" y="447.5" text-anchor="middle">Layer</text>
+<text class="ink" x="180.0" y="462.5" text-anchor="middle">Normalization</text>
+<path class="wire" d="M180,306 H278 V146 H189"/>
+<path class="wire" d="M180,478 H278 V318 H189"/>
+<rect class="box red" x="72" y="462" width="34" height="20" rx="4"/>
+<text class="ink" x="89" y="476.5" text-anchor="middle">×96</text>
+<circle class="plus" cx="180" cy="528" r="9"/>
+<path class="wire" d="M175,528 H185 M180,523 V533"/>
+<path class="wire" d="M171,528 H140"/>
+<rect class="box blue" x="56.0" y="512" width="84.0" height="45" rx="5"/>
+<text class="ink" x="98.0" y="531.5" text-anchor="middle">Positional</text>
+<text class="ink" x="98.0" y="546.5" text-anchor="middle">Encoding</text>
+<rect class="box green" x="121.0" y="560" width="118.0" height="22" rx="5"/>
+<text class="ink" x="180.0" y="575.5" text-anchor="middle">Embeddings</text>
+<rect class="box gold" x="121.0" y="600" width="118.0" height="22" rx="5"/>
+<text class="ink" x="180.0" y="615.5" text-anchor="middle">Tokenizer</text>
+<rect class="box blue" x="40.0" y="642" width="280.0" height="28" rx="5"/>
+<text class="ink" x="180.0" y="660.5" text-anchor="middle">“Please help me with my homework!!”</text>
+</svg>
